@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="t d">
+  <title id="t">NFT water path: pump up, flow past roots, back to tank</title>
+  <desc id="d">A pump in the reservoir pushes water up a pipe into a sloped channel. The water runs past the plant roots, then flows down a return pipe back into the same reservoir.</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#1f78b4"/>
+    </marker>
+    <marker id="arrowDark" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#14251b"/>
+    </marker>
+  </defs>
+  <rect width="760" height="520" fill="#ffffff"/>
+
+  <!-- reservoir -->
+  <rect x="48" y="366" width="244" height="122" rx="10" fill="#eef3ef" stroke="#14251b" stroke-width="5"/>
+  <rect x="55" y="418" width="230" height="62" rx="5" fill="#cfe6f7" stroke="#1f78b4" stroke-width="4"/>
+  <text x="170" y="458" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1b4f72">tank / tangki</text>
+
+  <!-- pump in reservoir -->
+  <rect x="86" y="388" width="62" height="42" rx="6" fill="#14251b"/>
+  <text x="117" y="416" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">pump</text>
+
+  <!-- delivery pipe up and right, with arrows -->
+  <path d="M148 388 L148 104 L272 104" fill="none" stroke="#14251b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 388 L148 104 L272 104" fill="none" stroke="#dbe9f1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 340 L148 272" fill="none" stroke="#1f78b4" stroke-width="8" marker-end="url(#arrowBlue)"/>
+  <path d="M196 104 L252 104" fill="none" stroke="#1f78b4" stroke-width="8" marker-end="url(#arrowBlue)"/>
+
+  <!-- sloped channel -->
+  <path d="M262 126 L700 168 L700 232 L262 198 Z" fill="#f4f8f4" stroke="#14251b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M266 185 L696 219 L696 230 L266 196 Z" fill="#7fc0ea" stroke="#1f78b4" stroke-width="3"/>
+  <path d="M300 200 L388 208" fill="none" stroke="#1f78b4" stroke-width="7" marker-end="url(#arrowBlue)"/>
+  <path d="M452 214 L540 221" fill="none" stroke="#1f78b4" stroke-width="7" marker-end="url(#arrowBlue)"/>
+  <path d="M596 225 L658 231" fill="none" stroke="#1f78b4" stroke-width="7" marker-end="url(#arrowBlue)"/>
+
+  <!-- return pipe down and back into the tank -->
+  <path d="M712 202 C744 250 744 342 706 402 C680 442 520 448 292 448" fill="none" stroke="#1f78b4" stroke-width="11" stroke-linecap="round"/>
+  <path d="M718 252 L722 308" fill="none" stroke="#1f78b4" stroke-width="9" marker-end="url(#arrowBlue)"/>
+  <path d="M700 412 L640 436" fill="none" stroke="#1f78b4" stroke-width="9" marker-end="url(#arrowBlue)"/>
+  <path d="M540 448 L452 448" fill="none" stroke="#1f78b4" stroke-width="9" marker-end="url(#arrowBlue)"/>
+  <path d="M360 448 L306 448" fill="none" stroke="#1f78b4" stroke-width="9" marker-end="url(#arrowBlue)"/>
+
+  <!-- plants -->
+  <g>
+    <g>
+      <path d="M332 148 L332 174 L378 178 L374 154 Z" fill="#eef3ef" stroke="#14251b" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="354" y1="152" x2="354" y2="94" stroke="#1b6b3a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M354 122 C326 118 312 100 312 80 C338 80 352 98 354 122 Z" fill="#3d9b5f" stroke="#14251b" stroke-width="4"/>
+      <path d="M354 116 C382 112 396 94 396 74 C370 74 356 92 354 116 Z" fill="#2f8750" stroke="#14251b" stroke-width="4"/>
+      <g stroke="#8a6a45" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M348 178 C344 194 340 204 334 212"/>
+        <path d="M356 179 C356 196 356 206 356 216"/>
+        <path d="M364 180 C368 196 372 206 378 214"/>
+      </g>
+    </g>
+    <g>
+      <path d="M486 164 L486 190 L532 194 L528 170 Z" fill="#eef3ef" stroke="#14251b" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="508" y1="168" x2="508" y2="110" stroke="#1b6b3a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M508 138 C480 134 466 116 466 96 C492 96 506 114 508 138 Z" fill="#3d9b5f" stroke="#14251b" stroke-width="4"/>
+      <path d="M508 132 C536 128 550 110 550 90 C524 90 510 108 508 132 Z" fill="#2f8750" stroke="#14251b" stroke-width="4"/>
+      <g stroke="#8a6a45" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M502 194 C498 210 494 220 488 228"/>
+        <path d="M510 195 C510 212 510 222 510 232"/>
+        <path d="M518 196 C522 212 526 222 532 230"/>
+      </g>
+    </g>
+    <g>
+      <path d="M618 178 L618 204 L664 208 L660 184 Z" fill="#eef3ef" stroke="#14251b" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="640" y1="182" x2="640" y2="124" stroke="#1b6b3a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M640 152 C612 148 598 130 598 110 C624 110 638 128 640 152 Z" fill="#3d9b5f" stroke="#14251b" stroke-width="4"/>
+      <path d="M640 146 C668 142 682 124 682 104 C656 104 642 122 640 146 Z" fill="#2f8750" stroke="#14251b" stroke-width="4"/>
+      <g stroke="#8a6a45" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M634 208 C630 224 626 234 620 242"/>
+        <path d="M642 209 C642 226 642 236 642 246"/>
+        <path d="M650 210 C654 226 658 236 664 244"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#14251b">
+    <text x="304" y="46">1. water up / air naik</text>
+    <text x="340" y="292">2. water past roots / air melalui akar</text>
+    <text x="410" y="500" fill="#1f78b4">3. water back to tank / air balik ke tangki</text>
+  </g>
+</svg>
