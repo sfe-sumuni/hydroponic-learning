@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-ms="Papan Tugas — Laman Pembelajaran Hidroponik">Task Board — Hydroponic Learning Site</title>
+<meta name="description" content="A visual task board with five stages: prepare, plant, wait, harvest, clean. Tap each task when it is done. Nothing is stored." />
+<link rel="icon" href="assets/img/logo-smc.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10.5 4.5 20 4.5c0 8.5-6 15-15.5 15z"/><path d="M4.5 19.5c3.2-3.4 6.6-5.7 10.5-7.2"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.4a4.4 4.4 0 0 0 7.2 0"/><path d="M9 9.6v.4"/><path d="M15 9.6v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.6 4 5.1v13.2c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5.1c-3.5-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4l5.1 5.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.3 3.7v1.4"/><path d="M12.7 17.4v.4"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M9.5 6v12"/><path d="M14.5 6v12"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L11.5 18.5v-13L7.4 9.5H4z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h10a2 2 0 1 0-2-2"/><path d="M4 12h14a2 2 0 1 1-2 2"/><path d="M3 16h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v4"/><path d="M17 17H7v-4"/><path d="M14 4l3 3-3 3"/><path d="M10 20l-3-3 3-3"/></symbol>
+  <symbol id="i-kratky" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 9h18v2H3z"/><path d="M8.5 9V6M15.5 9V6"/><path d="M8.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M15.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M8.5 13v4.5M15.5 13v4.5"/><path d="M5 15h14"/></symbol>
+  <symbol id="i-nft" viewBox="0 0 24 24"><path d="M3 12h18v6H3z"/><path d="M6.5 12V9M12 12V9M17.5 12V9"/><path d="M6.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M12 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M17.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M4 15c2-1.2 4 1.2 6 0s4 1.2 6 0 4 1.2 4 0"/></symbol>
+  <symbol id="i-water-down" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M7 10h10" stroke-dasharray="2 2"/><path d="M5 15h14"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-seq" viewBox="0 0 24 24"><path d="M5 6h11M5 12h8M5 18h11"/><path d="M18 4l3 2-3 2M18 16l3 2-3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="en">Skip to the main content</span><span class="ms" lang="ms">Langkau ke kandungan utama</span></a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/img/logo-sumuni.png" alt="" />
+      <span class="brand-text">Hydroponic Learning Site<span class="ms" lang="ms">Laman Pembelajaran Hidroponik</span></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Choose language / Pilih bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="my" aria-pressed="false">MY</button>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span>Welcome</span><span class="ms" lang="ms">Selamat Datang</span></a>
+      <a href="pakchoi.html"><span>Pak Choi</span><span class="ms" lang="ms">Pak Choi</span></a>
+      <a href="routine.html"><span>Routine</span><span class="ms" lang="ms">Rutin</span></a>
+      <a href="kratky.html"><span>Kratky</span><span class="ms" lang="ms">Kratky</span></a>
+      <a href="nft.html"><span>NFT</span><span class="ms" lang="ms">NFT</span></a>
+      <a href="board.html" aria-current="page"><span>Task Board</span><span class="ms" lang="ms">Papan Tugas</span></a>
+      <a href="cards.html"><span>Flash Cards</span><span class="ms" lang="ms">Kad Visual</span></a>
+      <a href="problem-solving.html"><span>Problem Solving</span><span class="ms" lang="ms">Penyelesaian Masalah</span></a>
+      <a href="checkin.html"><span>Check-in</span><span class="ms" lang="ms">Semakan</span></a>
+      <a href="safety.html"><span>Safety</span><span class="ms" lang="ms">Keselamatan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Task Board <span class="ms" lang="ms">Papan Tugas</span></h1>
+
+  <p class="lede">Choose a system. Tap a stage, then tap each task when it is done.<span class="ms" lang="ms">Pilih sistem. Ketuk satu peringkat, kemudian ketuk setiap tugas apabila selesai.</span></p>  <div class="system-switch" role="group" aria-label="Choose a system / Pilih sistem">
+    <button class="system-tab" type="button" data-system="kratky" aria-pressed="true"><span class="en">Kratky</span><span class="ms" lang="ms">Kratky</span></button>
+    <button class="system-tab" type="button" data-system="nft" aria-pressed="false"><span class="en">NFT</span><span class="ms" lang="ms">NFT</span></button>
+    <button class="btn btn-quiet" type="button" onclick="window.print()">Print this board<span class="ms" lang="ms">Cetak papan ini</span></button>
+  </div>
+
+  <p class="lede">Watching someone else do a task counts too.<span class="ms" lang="ms">Memerhati orang lain membuat tugas juga dikira.</span></p>
+
+  <div class="callout">
+    <p>Ask an adult before touching the water, tools, or equipment.<span class="ms" lang="ms">Tanya orang dewasa sebelum menyentuh air, alat, atau peralatan.</span></p>
+  </div>
+
+  <div data-system-panel="kratky">
+  <div data-board>
+    <div class="board-tabs" role="group" aria-label="Stages">
+      <button class="board-tab" type="button" aria-pressed="true">
+        <img src="assets/img/cards/kanban-sedia.png" alt="" />
+        <span>1. Prepare</span><span class="ms" lang="ms">1. Sedia</span>
+      </button>
+      <button class="board-tab" type="button" aria-pressed="false">
+        <img src="assets/img/cards/kanban-tanam.png" alt="" />
+        <span>2. Plant</span><span class="ms" lang="ms">2. Tanam</span>
+      </button>
+      <button class="board-tab" type="button" aria-pressed="false">
+        <img src="assets/img/cards/kanban-tunggu.png" alt="" />
+        <span>3. Wait</span><span class="ms" lang="ms">3. Tunggu</span>
+      </button>
+      <button class="board-tab" type="button" aria-pressed="false">
+        <img src="assets/img/cards/kanban-tuai.png" alt="" />
+        <span>4. Harvest</span><span class="ms" lang="ms">4. Tuai</span>
+      </button>
+      <button class="board-tab" type="button" aria-pressed="false">
+        <img src="assets/img/cards/kanban-kemas.png" alt="" />
+        <span>5. Clean</span><span class="ms" lang="ms">5. Kemas</span>
+      </button>
+    </div>
+
+    <section class="board-stage" aria-label="Prepare stage">
+      <h2>1. Prepare — get the equipment ready. <span class="ms" lang="ms">1. Sedia — sediakan peralatan.</span></h2>
+      <div class="task-grid">
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s11.png" alt="A clean opaque brown plastic container with a two-hole lid." />
+          <span class="task-title">Take the container</span>
+          <span class="task-ms ms" lang="ms">Ambil bekas</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s12.png" alt="Two black hydroponic net pots." />
+          <span class="task-title">Take the net pots</span>
+          <span class="task-ms ms" lang="ms">Ambil net pot</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s13.png" alt="Two clean white hydroponic growing sponges." />
+          <span class="task-title">Take the sponges</span>
+          <span class="task-ms ms" lang="ms">Ambil span</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s14.png" alt="Small leafy vegetable seeds on a white dish." />
+          <span class="task-title">Take the seeds</span>
+          <span class="task-ms ms" lang="ms">Ambil biji benih</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s15-air.png" alt="A small jug of clean tap water." />
+          <span class="task-title">Prepare the water</span>
+          <span class="task-ms ms" lang="ms">Sediakan air</span>
+        </button>
+      </div>
+      <div class="board-done" hidden>
+        <img src="assets/img/cards/finish-sedia-tray.png" alt="A tray holding all the prepared equipment." />
+        <p>Well done. Every task here is done.<span class="ms" lang="ms">Syabas. Semua tugas di sini selesai.</span></p>
+      </div>
+    </section>
+
+    <section class="board-stage" aria-label="Plant stage" hidden>
+      <h2>2. Plant — start planting. <span class="ms" lang="ms">2. Tanam — mula menanam.</span></h2>
+      <div class="task-grid">
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s21.png" alt="Hands wetting a hydroponic sponge with clean water." />
+          <span class="task-title">Wet the sponge</span>
+          <span class="task-ms ms" lang="ms">Basahkan span</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s22.png" alt="A seed being placed into a sponge." />
+          <span class="task-title">Place the seeds</span>
+          <span class="task-ms ms" lang="ms">Letak biji benih</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s23.png" alt="A sponge being placed into a net pot." />
+          <span class="task-title">Insert the sponge</span>
+          <span class="task-ms ms" lang="ms">Masukkan span</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s24.png" alt="Two net pots sitting in a brown Kratky container." />
+          <span class="task-title">Place in the container</span>
+          <span class="task-ms ms" lang="ms">Letak dalam bekas</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s25.png" alt="A brown Kratky container with its lid closed." />
+          <span class="task-title">Close the lid</span>
+          <span class="task-ms ms" lang="ms">Tutup bekas</span>
+        </button>
+      </div>
+      <div class="board-done" hidden>
+        <img src="assets/img/cards/s25.png" alt="A closed Kratky container." />
+        <p>Well done. Every task here is done.<span class="ms" lang="ms">Syabas. Semua tugas di sini selesai.</span></p>
+      </div>
+    </section>
+
+    <section class="board-stage" aria-label="Wait stage" hidden>
+      <h2>3. Wait — care and watch. <span class="ms" lang="ms">3. Tunggu — jaga dan perhatikan.</span></h2>
+      <div class="task-grid">
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s31.png" alt="Seeds beginning to germinate on the sponges." />
+          <span class="task-title">Wait for germination</span>
+          <span class="task-ms ms" lang="ms">Tunggu biji bercambah</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s32.png" alt="Small green seedlings on the sponges." />
+          <span class="task-title">Observe the seedlings</span>
+          <span class="task-ms ms" lang="ms">Lihat anak pokok</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s33.png" alt="An adult preparing hydroponic nutrient solution." />
+          <span class="task-title">Prepare nutrient water</span>
+          <span class="task-ms ms" lang="ms">Sediakan air nutrien</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s34.png" alt="Two net pots placed into the lid of the Kratky container." />
+          <span class="task-title">Insert the net pots</span>
+          <span class="task-ms ms" lang="ms">Masukkan net pot</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s35.png" alt="LECA clay balls placed on top of the sponge to block sunlight." />
+          <span class="task-title">Add LECA balls</span>
+          <span class="task-ms ms" lang="ms">Tambah bebola leka</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s36.png" alt="Growing green leafy Pak Choi vegetables." />
+          <span class="task-title">Observe the leaves</span>
+          <span class="task-ms ms" lang="ms">Lihat daun</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s37.png" alt="Hands lowering two net pots with hanging white roots into the container lid." />
+          <span class="task-title">Observe the roots</span>
+          <span class="task-ms ms" lang="ms">Lihat akar</span>
+        </button>
+      </div>
+      <div class="board-done" hidden>
+        <img src="assets/img/cards/growth-4-matang.png" alt="A mature pak choi plant with broad green leaves." />
+        <p>Well done. Every task here is done.<span class="ms" lang="ms">Syabas. Semua tugas di sini selesai.</span></p>
+      </div>
+    </section>
+
+    <section class="board-stage" aria-label="Harvest stage" hidden>
+      <h2>4. Harvest — pick the vegetables. <span class="ms" lang="ms">4. Tuai — petik sayur.</span></h2>
+      <div class="task-grid">
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s41.png" alt="Hands measuring a pak choi leaf with a ruler." />
+          <span class="task-title">Measure the leaves</span>
+          <span class="task-ms ms" lang="ms">Ukur daun</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s42.png" alt="Removing pak choi with the net pots from the container." />
+          <span class="task-title">Take out the vegetables</span>
+          <span class="task-ms ms" lang="ms">Keluarkan sayur</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s43.png" alt="Harvested vegetables kept together in a container." />
+          <span class="task-title">Collect the vegetables</span>
+          <span class="task-ms ms" lang="ms">Kumpul sayur</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s44.png" alt="Washing leafy vegetables with clean running water." />
+          <span class="task-title">Wash the vegetables</span>
+          <span class="task-ms ms" lang="ms">Basuh sayur</span>
+        </button>
+      </div>
+      <div class="board-done" hidden>
+        <img src="assets/img/cards/s43.png" alt="Harvested vegetables in a container." />
+        <p>Well done. Every task here is done.<span class="ms" lang="ms">Syabas. Semua tugas di sini selesai.</span></p>
+      </div>
+    </section>
+
+    <section class="board-stage" aria-label="Clean stage" hidden>
+      <h2>5. Clean and tidy — wash and store. <span class="ms" lang="ms">5. Kemas dan bersih — basuh dan simpan.</span></h2>
+      <div class="task-grid">
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s51.png" alt="Washing the plastic reservoir." />
+          <span class="task-title">Wash the container</span>
+          <span class="task-ms ms" lang="ms">Basuh bekas</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s52.png" alt="Washing net pots." />
+          <span class="task-title">Wash the net pots</span>
+          <span class="task-ms ms" lang="ms">Basuh net pot</span>
+        </button>
+        <button class="task-card" type="button" aria-pressed="false">
+          <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <img src="assets/img/cards/s53.png" alt="Clean and dry Kratky equipment arranged neatly." />
+          <span class="task-title">Store the equipment</span>
+          <span class="task-ms ms" lang="ms">Simpan peralatan</span>
+        </button>
+      </div>
+      <div class="board-done" hidden>
+        <img src="assets/img/cards/s53.png" alt="Clean equipment stored neatly." />
+        <p>Well done. Every task here is done.<span class="ms" lang="ms">Syabas. Semua tugas di sini selesai.</span></p>
+      </div>
+    </section>
+  </div>
+
+  </div>
+  <div data-system-panel="nft" hidden>
+    <div class="callout">
+      <p>An adult controls the pump, the switch and the nutrient water. Students watch the water flow; they do not touch wires or sockets.<span class="ms" lang="ms">Orang dewasa mengawal pam, suis dan air nutrien. Murid memerhati aliran air; mereka tidak menyentuh wayar atau soket.</span></p>
+    </div>
+
+    <div data-board>
+      <div class="board-tabs" role="group" aria-label="NFT stages">
+        <button class="board-tab" type="button" aria-pressed="true">
+          <img src="assets/img/nft-step-place-seeds.png" alt="" />
+          <span>1. Sow</span><span class="ms" lang="ms">1. Semai</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-step-sprout.jpeg" alt="" />
+          <span>2. Sprout</span><span class="ms" lang="ms">2. Cambah</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-step-netpot.png" alt="" />
+          <span>3. Net pot</span><span class="ms" lang="ms">3. Net pot</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-rack-empty.jpg" alt="" />
+          <span>4. System</span><span class="ms" lang="ms">4. Sistem</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-rack.jpg" alt="" />
+          <span>5. Grow</span><span class="ms" lang="ms">5. Tumbuh</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-step-leaf.jpeg" alt="" />
+          <span>6. Watch</span><span class="ms" lang="ms">6. Pantau</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-step-store.jpeg" alt="" />
+          <span>7. Harvest</span><span class="ms" lang="ms">7. Tuai</span>
+        </button>
+        <button class="board-tab" type="button" aria-pressed="false">
+          <img src="assets/img/nft-step-store.jpeg" alt="" />
+          <span>8. Clean</span><span class="ms" lang="ms">8. Kemas</span>
+        </button>
+      </div>
+
+      <section class="board-stage" aria-label="NFT sow stage">
+        <h2>1. Sow — start the seed. <span class="ms" lang="ms">1. Semai — mula biji benih.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-wet-sponge.png" alt="Hands wetting a sponge with water." />
+            <span class="task-title">Wet the sponge</span><span class="task-ms ms" lang="ms">Basahkan span</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-place-seeds.png" alt="A seed placed on a sponge." />
+            <span class="task-title">Place the seed</span><span class="task-ms ms" lang="ms">Letak biji benih</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-germination.jpeg" alt="A covered container kept in the dark." />
+            <span class="task-title">Keep it dark</span><span class="task-ms ms" lang="ms">Simpan di tempat gelap</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-water.jpeg" alt="A jug of clean water." />
+            <span class="task-title">Add water each day</span><span class="task-ms ms" lang="ms">Siram air setiap hari</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-step-germination.jpeg" alt="Seeds beginning to sprout." />
+          <p>Well done. The seeds are starting.<span class="ms" lang="ms">Syabas. Biji benih mula tumbuh.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT sprout stage" hidden>
+        <h2>2. Sprout — wait and look. <span class="ms" lang="ms">2. Cambah — tunggu dan lihat.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-germination.jpeg" alt="Seeds sprouting on sponges." />
+            <span class="task-title">Wait for the sprout</span><span class="task-ms ms" lang="ms">Tunggu tunas keluar</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-light.jpeg" alt="Children looking at young seedlings in a greenhouse." />
+            <span class="task-title">Move into the light</span><span class="task-ms ms" lang="ms">Alih ke tempat cahaya</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-sprout.jpeg" alt="Small green seedlings." />
+            <span class="task-title">Look at the small leaves</span><span class="task-ms ms" lang="ms">Lihat daun kecil</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-leaf.jpeg" alt="Green leaves growing." />
+            <span class="task-title">Check the leaf colour</span><span class="task-ms ms" lang="ms">Periksa warna daun</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-step-sprout.jpeg" alt="Green seedlings ready to move." />
+          <p>Well done. The seedlings are ready.<span class="ms" lang="ms">Syabas. Anak pokok sudah sedia.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT net pot stage" hidden>
+        <h2>3. Net pot — move the seedling. <span class="ms" lang="ms">3. Net pot — pindah anak pokok.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-roots.png" alt="White roots hanging below a net pot." />
+            <span class="task-title">Check the roots</span><span class="task-ms ms" lang="ms">Semak akar</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/s12.png" alt="Two black net pots." />
+            <span class="task-title">Take a net pot</span><span class="task-ms ms" lang="ms">Ambil net pot</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-netpot.png" alt="A sponge going into a net pot." />
+            <span class="task-title">Place the seedling in</span><span class="task-ms ms" lang="ms">Masukkan anak pokok</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/s35.png" alt="Clay balls placed on a sponge." />
+            <span class="task-title">Press gently</span><span class="task-ms ms" lang="ms">Tekan perlahan</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-step-netpot.png" alt="Seedling in a net pot." />
+          <p>Well done. The seedling is in its pot.<span class="ms" lang="ms">Syabas. Anak pokok berada dalam net pot.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT system stage" hidden>
+        <h2>4. System — into the channels. <span class="ms" lang="ms">4. Sistem — ke dalam saluran.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-rack-empty.jpg" alt="An empty three-tier PVC growing rack." />
+            <span class="task-title">Look at the channels</span><span class="task-ms ms" lang="ms">Lihat saluran</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-pipe-assembly.png" alt="Diagram showing how the PVC pipes and frame fit together." />
+            <span class="task-title">See how the pipes join</span><span class="task-ms ms" lang="ms">Lihat cara paip disambung</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-ec.jpeg" alt="A jug of water." />
+            <span class="task-title">Adult checks the water</span><span class="task-ms ms" lang="ms">Orang dewasa semak air</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-flow.png" alt="Pump and arrows showing water flowing along the channels." />
+            <span class="task-title">Watch the water flow</span><span class="task-ms ms" lang="ms">Lihat aliran air</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-hole.png" alt="Net pots placed into holes in the lid." />
+            <span class="task-title">Place pots in the holes</span><span class="task-ms ms" lang="ms">Letak pot pada lubang</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-roots.png" alt="Roots hanging below a net pot." />
+            <span class="task-title">Roots go down into the water</span><span class="task-ms ms" lang="ms">Akar turun ke dalam air</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-rack.jpg" alt="Plants growing in a three-tier NFT rack." />
+          <p>Well done. The plants are in the system.<span class="ms" lang="ms">Syabas. Tumbuhan berada dalam sistem.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT grow stage" hidden>
+        <h2>5. Grow — food in the water. <span class="ms" lang="ms">5. Tumbuh — makanan dalam air.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-nutrient.jpeg" alt="An adult preparing nutrient solution." />
+            <span class="task-title">Adult prepares the nutrient</span><span class="task-ms ms" lang="ms">Orang dewasa sediakan nutrien</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/nutrien-ab.png" alt="Nutrient A and B bottles." />
+            <span class="task-title">Nutrient A and B</span><span class="task-ms ms" lang="ms">Nutrien A dan B</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-rack.jpg" alt="Lettuce growing in PVC channels." />
+            <span class="task-title">Watch the plants grow</span><span class="task-ms ms" lang="ms">Lihat tumbuhan membesar</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/panduan-paras-air.png" alt="A guide showing the water level." />
+            <span class="task-title">Check the water level</span><span class="task-ms ms" lang="ms">Semak paras air</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-rack.jpg" alt="Green plants growing in the channels." />
+          <p>Well done. The plants are growing.<span class="ms" lang="ms">Syabas. Tumbuhan sedang membesar.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT watch stage" hidden>
+        <h2>6. Watch — look and tell. <span class="ms" lang="ms">6. Pantau — lihat dan beritahu.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-leaf.jpeg" alt="Green leaves on a young plant." />
+            <span class="task-title">Look at the leaves</span><span class="task-ms ms" lang="ms">Lihat daun</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-roots.png" alt="White roots hanging below a net pot." />
+            <span class="task-title">Look at the roots</span><span class="task-ms ms" lang="ms">Lihat akar</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-cleanup.jpg" alt="Children in a greenhouse with samples and a meter." />
+            <span class="task-title">Tell an adult what you see</span><span class="task-ms ms" lang="ms">Beritahu orang dewasa apa yang nampak</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-sprout.jpeg" alt="Small green seedlings." />
+            <span class="task-title">Take a break if you need one</span><span class="task-ms ms" lang="ms">Rehat jika tidak selesa</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-cleanup.jpg" alt="A child holding harvested greens." />
+          <p>Well done. You noticed the plants.<span class="ms" lang="ms">Syabas. Awak perhatikan tumbuhan.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT harvest stage" hidden>
+        <h2>7. Harvest — pick the vegetables. <span class="ms" lang="ms">7. Tuai — petik sayur.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-leaf.jpeg" alt="Hands measuring a leaf with a ruler." />
+            <span class="task-title">Look at the big leaves</span><span class="task-ms ms" lang="ms">Lihat daun yang besar</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-harvest.jpeg" alt="Lifting vegetables out of a container." />
+            <span class="task-title">Lift out the vegetables</span><span class="task-ms ms" lang="ms">Angkat sayur</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-wash.jpeg" alt="Washing leafy vegetables." />
+            <span class="task-title">Wash the vegetables</span><span class="task-ms ms" lang="ms">Basuh sayur</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-store.jpeg" alt="Harvested vegetables in a basket." />
+            <span class="task-title">Collect the vegetables</span><span class="task-ms ms" lang="ms">Kumpul sayur</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-step-store.jpeg" alt="Harvested vegetables in a basket." />
+          <p>Well done. Harvest time is finished.<span class="ms" lang="ms">Syabas. Penuaian selesai.</span></p>
+        </div>
+      </section>
+
+      <section class="board-stage" aria-label="NFT clean stage" hidden>
+        <h2>8. Clean and tidy — wash and store. <span class="ms" lang="ms">8. Kemas dan bersih — basuh dan simpan.</span></h2>
+        <div class="task-grid">
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/s51.png" alt="Washing a plastic container." />
+            <span class="task-title">Wash the tank</span><span class="task-ms ms" lang="ms">Basuh tangki</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/cards/s52.png" alt="Washing net pots." />
+            <span class="task-title">Wash the net pots</span><span class="task-ms ms" lang="ms">Basuh net pot</span>
+          </button>
+          <button class="task-card" type="button" aria-pressed="false">
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <img src="assets/img/nft-step-store.jpeg" alt="Clean equipment stored neatly." />
+            <span class="task-title">Store the equipment</span><span class="task-ms ms" lang="ms">Simpan peralatan</span>
+          </button>
+        </div>
+        <div class="board-done" hidden>
+          <img src="assets/img/nft-step-store.jpeg" alt="Clean equipment stored neatly." />
+          <p>Well done. We tidy up and wash our hands.<span class="ms" lang="ms">Syabas. Kita kemas dan basuh tangan.</span></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <details class="teacher">
+    <summary>Teacher notes<span class="ms" lang="ms">Nota guru</span></summary>
+    <div class="teacher-body">
+<ul>
+      <li>The board is a visual schedule. Ticks appear on screen only: nothing is marked, stored, or sent anywhere.</li>
+      <li>Reload the page to start the board again.</li>
+      <li>No counts or totals are shown on purpose. Completion is the picture of the stage result, not a number.</li>
+      <li>Adults handle nutrient products, tools, pumps, and water checks.</li>
+      <li>Watching a peer count a task is taking part.</li>
+    </ul>
+    </div>
+  </details>
+
+<nav class="page-nav" aria-label="Page navigation">
+  <a class="btn btn-quiet" href="nft.html">Back: NFT <span class="ms" lang="ms">Kembali: NFT</span></a>
+  <a class="btn btn-primary" href="cards.html">Next: Flash Cards <span class="ms" lang="ms">Seterusnya: Kad Visual</span></a>
+</nav>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <div class="foot-partners" role="list" aria-label="Project partners">
+      <div class="partner" role="listitem">
+        <img class="sdg-en" src="assets/img/ppmp-en.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <img class="sdg-ms" src="assets/img/ppmp-ms.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <span class="partner-name">APPGM-SDG</span>
+        <span class="partner-role">Funder<span class="ms" lang="ms">Pembiaya</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-sfe.png" alt="Social Farming Enterprise PLT." />
+        <span class="partner-name">Social Farming Enterprise PLT.</span>
+        <span class="partner-role">Solution provider<span class="ms" lang="ms">Penyedia penyelesaian</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-smc.png" alt="Seri Mengasih Centre" />
+        <span class="partner-name">Seri Mengasih Centre</span>
+        <span class="partner-role">Beneficiary<span class="ms" lang="ms">Penerima manfaat</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-hmbp.png" alt="Hospital Mesra Bukit Padang" />
+        <span class="partner-name">Hospital Mesra Bukit Padang</span>
+        <span class="partner-dept">Child Intervention &amp; Enrichment Centre (CIEC)</span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-ums.png" alt="Universiti Malaysia Sabah" />
+        <span class="partner-name">Universiti Malaysia Sabah</span>
+        <span class="partner-dept">Faculty of Education and Sport Studies (FPPS)<span class="ms" lang="ms">Fakulti Pendidikan dan Pengajian Sukan (FPPS)</span></span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p>Learning site only. No student records or scores are stored here.</p>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="print.html">Printable copy <span class="ms" lang="ms">Salinan bercetak</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="strip no-print" role="region" aria-label="Choice strip">
+  <p class="strip-msg" aria-live="polite"></p>
+  <div class="strip-btns">
+    <button type="button" data-msg="Help is coming. An adult will help you.">
+      <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+      <span>Help</span><span class="ms" lang="ms">Bantuan</span>
+    </button>
+    <button type="button" data-msg="Take a break. You can come back later.">
+      <svg class="icon" aria-hidden="true"><use href="#i-break"></use></svg>
+      <span>Break</span><span class="ms" lang="ms">Berehat</span>
+    </button>
+    <button type="button" data-msg="You can watch. Watching is part of the activity.">
+      <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+      <span>Watch</span><span class="ms" lang="ms">Memerhati</span>
+    </button>
+    <button type="button" data-msg="Your turn. Try a step if you want.">
+      <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+      <span>My turn</span><span class="ms" lang="ms">Giliran saya</span>
+    </button>
+    <button type="button" data-msg="Finished. We tidy up and wash our hands.">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span>Finished</span><span class="ms" lang="ms">Selesai</span>
+    </button>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

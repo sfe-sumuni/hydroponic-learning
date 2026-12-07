@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-ms="Pak Choi - Laman Pembelajaran Hidroponik">Pak Choi - Hydroponic Learning Site</title>
+<meta name="description" content="Growing pak choi in water, and meeting other leafy vegetables: sawi, salad and kailan." />
+<link rel="icon" href="assets/img/logo-smc.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
+</head>
+<body class="pakchoi-page">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10.5 4.5 20 4.5c0 8.5-6 15-15.5 15z"/><path d="M4.5 19.5c3.2-3.4 6.6-5.7 10.5-7.2"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.4a4.4 4.4 0 0 0 7.2 0"/><path d="M9 9.6v.4"/><path d="M15 9.6v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.6 4 5.1v13.2c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5.1c-3.5-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4l5.1 5.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.3 3.7v1.4"/><path d="M12.7 17.4v.4"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M9.5 6v12"/><path d="M14.5 6v12"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L11.5 18.5v-13L7.4 9.5H4z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h10a2 2 0 1 0-2-2"/><path d="M4 12h14a2 2 0 1 1-2 2"/><path d="M3 16h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v4"/><path d="M17 17H7v-4"/><path d="M14 4l3 3-3 3"/><path d="M10 20l-3-3 3-3"/></symbol>
+  <symbol id="i-kratky" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 9h18v2H3z"/><path d="M8.5 9V6M15.5 9V6"/><path d="M8.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M15.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M8.5 13v4.5M15.5 13v4.5"/><path d="M5 15h14"/></symbol>
+  <symbol id="i-nft" viewBox="0 0 24 24"><path d="M3 12h18v6H3z"/><path d="M6.5 12V9M12 12V9M17.5 12V9"/><path d="M6.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M12 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M17.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M4 15c2-1.2 4 1.2 6 0s4 1.2 6 0 4 1.2 4 0"/></symbol>
+  <symbol id="i-water-down" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M7 10h10" stroke-dasharray="2 2"/><path d="M5 15h14"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-seq" viewBox="0 0 24 24"><path d="M5 6h11M5 12h8M5 18h11"/><path d="M18 4l3 2-3 2M18 16l3 2-3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="en">Skip to the main content</span><span class="ms" lang="ms">Langkau ke kandungan utama</span></a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/img/logo-sumuni.png" alt="" />
+      <span class="brand-text">Hydroponic Learning Site<span class="ms" lang="ms">Laman Pembelajaran Hidroponik</span></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Choose language / Pilih bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="my" aria-pressed="false">MY</button>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span>Welcome</span><span class="ms" lang="ms">Selamat Datang</span></a>
+      <a href="pakchoi.html" aria-current="page"><span>Pak Choi</span><span class="ms" lang="ms">Pak Choi</span></a>
+      <a href="routine.html"><span>Routine</span><span class="ms" lang="ms">Rutin</span></a>
+      <a href="kratky.html"><span>Kratky</span><span class="ms" lang="ms">Kratky</span></a>
+      <a href="nft.html"><span>NFT</span><span class="ms" lang="ms">NFT</span></a>
+      <a href="board.html"><span>Task Board</span><span class="ms" lang="ms">Papan Tugas</span></a>
+      <a href="cards.html"><span>Flash Cards</span><span class="ms" lang="ms">Kad Visual</span></a>
+      <a href="problem-solving.html"><span>Problem Solving</span><span class="ms" lang="ms">Penyelesaian Masalah</span></a>
+      <a href="checkin.html"><span>Check-in</span><span class="ms" lang="ms">Semakan</span></a>
+      <a href="safety.html"><span>Safety</span><span class="ms" lang="ms">Keselamatan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Pak Choi <span class="ms" lang="ms">Pak Choi</span></h1>
+  <details class="teacher-note" id="pakchoi-intro">
+    <summary>
+      <span>Introduction<span class="ms" lang="ms">Pengenalan</span></span>
+    </summary>
+    <div class="teacher-note-body" data-read-section>
+      <p class="big-text">Pak choi is a leafy vegetable.  We are growing plants like Pak Choi in water! The plant sits in a cup. Its roots reach down and drink plant food from the water. The water goes down as the plant grows. We do not need a pump.<span class="ms" lang="ms">Pak choi ialah sayuran berdaun. Kami menanam tumbuhan seperti Pak Choi dalam air! Tumbuhan itu duduk dalam cawan. Akarnya mencapai ke bawah dan meminum makanan tumbuhan dari air. Air turun apabila tumbuhan itu tumbuh. Kami tidak memerlukan pam.</span></p>
+    </div>
+  </details>
+
+  <section class="card-group">
+    <h2>What Does Pak Choi Need to Grow? <span class="ms" lang="ms">Apa yang Pak Choi perlukan untuk membesar?</span></h2>
+    <figure><img class="photo" src="assets/img/poster-grow-pakchoi.jpg" alt="A poster showing how light, nutrients, water and roots help a pak choi seedling grow." /><figcaption>Light, nutrients, water and roots help the plant grow.<span class="ms" lang="ms">Cahaya, nutrien, air dan akar membantu tumbuhan membesar.</span></figcaption></figure>
+    <h2>These help the plant grow. <span class="ms" lang="ms">Ini membantu tumbuhan membesar.</span></h2>
+    <div class="grow-map">
+      <button class="grow-tile tap-read" type="button" data-read-en="Light. Light helps the leaves make food so the plant can grow." data-read-ms="Cahaya. Cahaya membantu daun membuat makanan supaya tumbuhan boleh membesar.">
+        <img class="tile-chip" src="assets/img/icons/grow-light.png" alt="" />
+        <strong>Light<span class="ms" lang="ms">Cahaya</span></strong>
+        <span>Helps leaves make food.<span class="ms" lang="ms">Membantu daun membuat makanan.</span></span>
+      </button>
+      <button class="grow-tile tap-read" type="button" data-read-en="Nutrients. Nutrient A and B in the water feed the plant." data-read-ms="Nutrien. Nutrien A dan B dalam air memberi makan tumbuhan.">
+        <img class="tile-chip" src="assets/img/icons/grow-nutrients.png" alt="" />
+        <strong>Nutrients<span class="ms" lang="ms">Nutrien</span></strong>
+        <span>Food in the water.<span class="ms" lang="ms">Makanan dalam air.</span></span>
+      </button>
+      <button class="grow-tile tap-read" type="button" data-read-en="Water. Water carries nutrients to the roots." data-read-ms="Air. Air membawa nutrien ke akar.">
+        <img class="tile-chip" src="assets/img/icons/grow-water.png" alt="" />
+        <strong>Water<span class="ms" lang="ms">Air</span></strong>
+        <span>Carries nutrients to the roots.<span class="ms" lang="ms">Membawa nutrien ke akar.</span></span>
+      </button>
+      <button class="grow-tile tap-read" type="button" data-read-en="Roots. The roots take up water and nutrients." data-read-ms="Akar. Akar menyerap air dan nutrien.">
+        <img class="tile-chip" src="assets/img/icons/grow-roots.png" alt="" />
+        <strong>Roots<span class="ms" lang="ms">Akar</span></strong>
+        <span>Take up water and nutrients.<span class="ms" lang="ms">Menyerap air dan nutrien.</span></span>
+      </button>
+      <button class="grow-tile tap-read" type="button" data-read-en="Growth. The plant makes more leaves and stronger roots." data-read-ms="Pertumbuhan. Tumbuhan menghasilkan lebih banyak daun dan akar yang lebih kuat.">
+        <img class="tile-chip" src="assets/img/icons/grow-growth.png" alt="" />
+        <strong>Growth<span class="ms" lang="ms">Pertumbuhan</span></strong>
+        <span>More leaves, stronger roots.<span class="ms" lang="ms">Lebih banyak daun, akar lebih kuat.</span></span>
+      </button>
+    </div>
+    <p class="hint">Tap any picture to hear about it. You can just look too.<span class="ms" lang="ms">Ketuk mana-mana gambar untuk mendengarnya. Awak juga boleh sekadar melihat.</span></p>
+  </section>
+  <div class="card" data-split-read>
+    <h2>How a Pak Choi Seedling Grows? <span class="ms" lang="ms">Bagaimana Anak Benih Pak Choi Tumbuh?</span></h2>
+    <button class="problem-photo worksheet trouble-card tap-read" type="button" data-img="assets/img/growth-tracker.png"
+      data-read-en="Growth tracking sheet. The plant changes each week. Write the date, colour and leaf length."
+      data-read-ms="Borang jejak pertumbuhan. Pokok berubah setiap minggu. Tulis tarikh, warna dan panjang daun."
+      data-detail-what-en="Growth tracking sheet" data-detail-what-ms="Borang jejak pertumbuhan"
+      data-detail-effect-en="The plant changes each week." data-detail-effect-ms="Pokok berubah setiap minggu."
+      data-detail-fix-en="Write the date, colour and leaf length." data-detail-fix-ms="Tulis tarikh, warna dan panjang daun.">
+      <img src="assets/img/growth-tracker.png" alt="Worksheet: look at each stage with an adult" />
+      <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+    </button>
+    <p class="lede">An adult can write the date, temperature, leaf colour and leaf length. You can look and tell.<span class="ms" lang="ms">Orang dewasa boleh menulis tarikh, suhu, warna daun dan panjang daun pada setiap peringkat.</span></p>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/growth/day-00.png" data-read-en="Germinated seed. Two small leaves are open. Write the date, temperature and leaf colour." data-read-ms="Benih bercambah. Dua daun kecil terbuka. Tulis tarikh, suhu dan warna daun." data-detail-what-en="Germinated seed" data-detail-what-ms="Benih bercambah" data-detail-effect-en="Two small leaves are open on the wet sponge." data-detail-effect-ms="Dua daun kecil terbuka di atas span basah." data-detail-fix-en="Write the date and temperature." data-detail-fix-ms="Tulis tarikh dan suhu." data-detail-care-en="Keep the sponge wet. Look each day." data-detail-care-ms="Pastikan span lembap. Lihat setiap hari.">
+        <img src="assets/img/growth/day-00.png" alt="A germinated seed on a wet sponge with two small leaves." />
+        <strong>Sprout<span class="ms" lang="ms">Tunas</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/growth/day-03.png" data-read-en="Seedling. Write the date, temperature and leaf colour." data-read-ms="Anak benih. Tulis tarikh, suhu dan warna daun." data-detail-what-en="Seedling" data-detail-what-ms="Anak benih" data-detail-effect-en="Small green leaves appear" data-detail-effect-ms="Daun hijau kecil muncul" data-detail-fix-en="Write the date and leaf colour." data-detail-fix-ms="Tulis tarikh dan warna daun." data-detail-care-en="Give light. Add a little water." data-detail-care-ms="Beri cahaya. Tambah sedikit air.">
+        <img src="assets/img/growth/day-03.png" alt="A small sprout with two leaves in a net pot." />
+        <strong>Seedling<span class="ms" lang="ms">Anak benih</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/growth/day-12.png" data-read-en="Young plant. Write the leaf colour and leaf length." data-read-ms="Pokok muda. Tulis warna daun dan panjang daun." data-detail-what-en="Young plant" data-detail-what-ms="Pokok muda" data-detail-effect-en="Leaves and roots grow bigger" data-detail-effect-ms="Daun dan akar membesar" data-detail-fix-en="Write the leaf colour and length." data-detail-fix-ms="Tulis warna dan panjang daun." data-detail-care-en="Check the roots. Ask an adult about nutrient water." data-detail-care-ms="Semak akar. Tanya orang dewasa tentang air nutrien.">
+        <img src="assets/img/growth/day-12.png" alt="A young pak choi plant with long white roots in the water." />
+        <strong>Young plant<span class="ms" lang="ms">Pokok muda</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/growth/day-30.png" data-read-en="Mature plant. Write the leaf colour and leaf length before harvest." data-read-ms="Sayur matang. Tulis warna daun dan panjang daun sebelum tuai." data-detail-what-en="Mature plant" data-detail-what-ms="Sayur matang" data-detail-effect-en="The leaves are big" data-detail-effect-ms="Daun sudah besar" data-detail-fix-en="Write the details before harvest." data-detail-fix-ms="Tulis butiran sebelum tuai." data-detail-care-en="Check the leaves. Harvest with an adult." data-detail-care-ms="Semak daun. Tuai dengan orang dewasa.">
+        <img src="assets/img/growth/day-30.png" alt="A mature pak choi plant ready to harvest." />
+        <strong>Mature<span class="ms" lang="ms">Sayur matang</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+    <div class="growth-timeline" id="growth-timeline">
+      <h3>30 days of growth <span class="ms" lang="ms">30 hari pertumbuhan</span></h3>
+      <p class="lede">Move the line. The picture and the words change.<span class="ms" lang="ms">Gerakkan garis. Gambar dan perkataan berubah.</span></p>
+      <div class="timeline-view">
+        <img class="timeline-img" src="assets/img/growth/day-00.png" alt="A germinated seed on a wet sponge with two small leaves." />
+        <p class="timeline-text"></p>
+      </div>
+      <div class="timeline-track-wrap">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <input class="timeline-range" type="range" min="0" max="30" value="0" step="1" aria-label="Day 0 to 30 / Hari 0 hingga 30" />
+      </div>
+      <div class="timeline-scale" aria-hidden="true"><span>0 day<span class="ms" lang="ms">0 hari</span></span><span>10 days<span class="ms" lang="ms">10 hari</span></span><span>20 days<span class="ms" lang="ms">20 hari</span></span><span>30 days<span class="ms" lang="ms">30 hari</span></span></div>
+    </div>
+  </div>
+
+
+  <section class="card-group">
+    <h2>Leafy vegetables <span class="ms" lang="ms">Sayur berdaun</span></h2>
+    <p class="lede">Pak Choi is our example. Sawi, salad and kailan grow in the same way. Tap a picture to see it big and hear about it.<span class="ms" lang="ms">Pak Choi adalah contoh kita. Sawi, salad dan kailan tumbuh dengan cara yang sama. Ketik gambar untuk melihatnya besar dan mendengar tentangnya.</span></p>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Sawi has green leaves with pale stems. It tastes a little peppery." data-cap-ms="Sawi mempunyai daun hijau dengan batang pucat. Rasanya sedikit pedas."><img src="assets/img/cards/veg-sawi-clean.jpg" alt="Fresh green sawi leaves growing in a field." /><span>Sawi<span class="ms" lang="ms">Sawi</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Pak Choi has spoon-shaped green leaves with thick, crunchy white stems. It tastes mild." data-cap-ms="Pak Choi mempunyai daun hijau berbentuk sudu dengan batang putih yang tebal dan rangup. Rasanya ringan."><img src="assets/img/cards/veg-pakchoy.jpg" alt="Fresh pak choi." /><span>Pak Choi<span class="ms" lang="ms">Pak Choi</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Salad (lettuce) has soft, crisp leaves, often eaten raw in salads. It tastes mild and fresh." data-cap-ms="Salad (lettuce) mempunyai daun yang lembut dan garing, sering dimakan mentah dalam salad. Rasanya lembut dan segar."><img src="assets/img/cards/veg-salad.jpg" alt="Fresh salad leaves." /><span>Salad<span class="ms" lang="ms">Salad</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Kai Lan has dark green leaves with thick stems. It tastes a little bitter." data-cap-ms="Kai Lan mempunyai daun hijau gelap dengan batang tebal. Rasanya sedikit pahit."><img src="assets/img/cards/veg-kailan.jpg" alt="Fresh kailan." /><span>Kailan<span class="ms" lang="ms">Kailan</span></span></button>
+    </div>
+  </section>
+
+<nav class="page-nav" aria-label="Page navigation">
+  <a class="btn btn-quiet" href="index.html">Back: Welcome <span class="ms" lang="ms">Kembali: Selamat Datang</span></a>
+  <a class="btn btn-primary" href="routine.html">Next: Routine <span class="ms" lang="ms">Seterusnya: Rutin</span></a>
+</nav>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <div class="foot-partners" role="list" aria-label="Project partners">
+      <div class="partner" role="listitem">
+        <img class="sdg-en" src="assets/img/ppmp-en.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <img class="sdg-ms" src="assets/img/ppmp-ms.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <span class="partner-name">APPGM-SDG</span>
+        <span class="partner-role">Funder<span class="ms" lang="ms">Pembiaya</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-sfe.png" alt="Social Farming Enterprise PLT." />
+        <span class="partner-name">Social Farming Enterprise PLT.</span>
+        <span class="partner-role">Solution provider<span class="ms" lang="ms">Penyedia penyelesaian</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-smc.png" alt="Seri Mengasih Centre" />
+        <span class="partner-name">Seri Mengasih Centre</span>
+        <span class="partner-role">Beneficiary<span class="ms" lang="ms">Penerima manfaat</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-hmbp.png" alt="Hospital Mesra Bukit Padang" />
+        <span class="partner-name">Hospital Mesra Bukit Padang</span>
+        <span class="partner-dept">Child Intervention &amp; Enrichment Centre (CIEC)</span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-ums.png" alt="Universiti Malaysia Sabah" />
+        <span class="partner-name">Universiti Malaysia Sabah</span>
+        <span class="partner-dept">Faculty of Education and Sport Studies (FPPS)<span class="ms" lang="ms">Fakulti Pendidikan dan Pengajian Sukan (FPPS)</span></span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p>Learning site only. No student records or scores are stored here.</p>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="print.html">Printable copy <span class="ms" lang="ms">Salinan bercetak</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="strip no-print" role="region" aria-label="Choice strip">
+  <p class="strip-msg" aria-live="polite"></p>
+  <div class="strip-btns">
+    <button type="button" data-msg="Help is coming. An adult will help you.">
+      <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+      <span>Help</span><span class="ms" lang="ms">Bantuan</span>
+    </button>
+    <button type="button" data-msg="Take a break. You can come back later.">
+      <svg class="icon" aria-hidden="true"><use href="#i-break"></use></svg>
+      <span>Break</span><span class="ms" lang="ms">Berehat</span>
+    </button>
+    <button type="button" data-msg="You can watch. Watching is part of the activity.">
+      <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+      <span>Watch</span><span class="ms" lang="ms">Memerhati</span>
+    </button>
+    <button type="button" data-msg="Your turn. Try a step if you want.">
+      <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+      <span>My turn</span><span class="ms" lang="ms">Giliran saya</span>
+    </button>
+    <button type="button" data-msg="Finished. We tidy up and wash our hands.">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span>Finished</span><span class="ms" lang="ms">Selesai</span>
+    </button>
+  </div>
+</div>
+
+<div class="viewer" id="card-viewer" role="dialog" aria-modal="true" aria-label="Flash card" hidden>
+  <div class="viewer-panel">
+    <button class="viewer-close" type="button">Close <span class="ms" lang="ms">Tutup</span></button>
+    <div class="viewer-stage"><img class="viewer-img" alt="" /></div>
+    <p class="viewer-cap" aria-live="polite"></p>
+    <div class="viewer-nav">
+      <button class="btn btn-quiet" type="button" data-viewer-prev>Previous <span class="ms" lang="ms">Sebelumnya</span></button>
+      <button class="btn btn-primary" type="button" data-viewer-next>Next <span class="ms" lang="ms">Seterusnya</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="trouble-detail" role="dialog" aria-modal="true" aria-label="Problem solving detail" hidden>
+  <div class="viewer-panel">
+    <button class="viewer-close" type="button">Close <span class="ms" lang="ms">Tutup</span></button>
+    <h2 class="detail-title"></h2>
+    <img class="detail-img" src="assets/img/problem-disease.png" alt="" hidden />
+    <div class="detail-body">
+      <div class="detail-row"><strong class="detail-label">What it is<span class="ms" lang="ms">Apa itu</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Effect<span class="ms" lang="ms">Kesannya</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">How to fix<span class="ms" lang="ms">Cara atasi</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Care tasks<span class="ms" lang="ms">Tugas jaga</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-ms="Semakan Tumbuhan — Laman Pembelajaran Hidroponik">Plant Check-in — Hydroponic Learning Site</title>
+<meta name="description" content="Look at the plant and share one thing you noticed. Answer by speaking, pointing, choosing a picture or drawing." />
+<link rel="icon" href="assets/img/logo-smc.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10.5 4.5 20 4.5c0 8.5-6 15-15.5 15z"/><path d="M4.5 19.5c3.2-3.4 6.6-5.7 10.5-7.2"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.4a4.4 4.4 0 0 0 7.2 0"/><path d="M9 9.6v.4"/><path d="M15 9.6v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.6 4 5.1v13.2c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5.1c-3.5-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4l5.1 5.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.3 3.7v1.4"/><path d="M12.7 17.4v.4"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M9.5 6v12"/><path d="M14.5 6v12"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L11.5 18.5v-13L7.4 9.5H4z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h10a2 2 0 1 0-2-2"/><path d="M4 12h14a2 2 0 1 1-2 2"/><path d="M3 16h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v4"/><path d="M17 17H7v-4"/><path d="M14 4l3 3-3 3"/><path d="M10 20l-3-3 3-3"/></symbol>
+
+  <symbol id="i-face-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 14.5h6"/></symbol>
+  <symbol id="i-face-tired" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 10h2.5"/><path d="M13.5 10H16"/><path d="M9.5 15.2c.9-.8 4.1-.8 5 0"/></symbol>
+  <symbol id="i-bucket" viewBox="0 0 24 24"><path d="M7 7h10l-1 12H8L7 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-pipeline" viewBox="0 0 24 24"><path d="M4 8h6v3h4V8h6v8h-6v-3h-4v3H4z"/></symbol>
+  <symbol id="i-plant" viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M12 13c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 20h8"/></symbol>
+  <symbol id="i-plant2" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-3 0-5.5-2.2-6-5.5 3.2-.2 5.8 2 6 5.5Z"/><path d="M12 12c2.8 0 5.2-2.2 5.8-5.5-3.2-.2-5.8 2-5.8 5.5Z"/><path d="M7 21h10"/></symbol>
+  <symbol id="i-roots" viewBox="0 0 24 24"><path d="M9.5 4h5l-1 4h-3z"/><path d="M12 4V2.5"/><path d="M10.5 8c-.3 3-.6 4.6-1.2 6.5"/><path d="M12 8v8.5"/><path d="M13.5 8c.3 3 .6 4.6 1.2 6.5"/><path d="M8 16.5h8"/><path d="M12 19v3m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s5 5.4 5 9a5 5 0 0 1-10 0c0-3.6 5-9 5-9Z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M14 3a7.5 7.5 0 1 0 7 10 6 6 0 0 1-7-10Z"/></symbol>
+  <symbol id="i-mood-happy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8.8 14.2c.9 1.1 2 1.6 3.2 1.6s2.3-.5 3.2-1.6"/></symbol>
+  <symbol id="i-mood-neutral" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M9 14.5h6"/></symbol>
+  <symbol id="i-kratky" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 9h18v2H3z"/><path d="M8.5 9V6M15.5 9V6"/><path d="M8.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M15.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M8.5 13v4.5M15.5 13v4.5"/><path d="M5 15h14"/></symbol>
+  <symbol id="i-nft" viewBox="0 0 24 24"><path d="M3 12h18v6H3z"/><path d="M6.5 12V9M12 12V9M17.5 12V9"/><path d="M6.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M12 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M17.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M4 15c2-1.2 4 1.2 6 0s4 1.2 6 0 4 1.2 4 0"/></symbol>
+  <symbol id="i-water-down" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M7 10h10" stroke-dasharray="2 2"/><path d="M5 15h14"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-seq" viewBox="0 0 24 24"><path d="M5 6h11M5 12h8M5 18h11"/><path d="M18 4l3 2-3 2M18 16l3 2-3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="en">Skip to the main content</span><span class="ms" lang="ms">Langkau ke kandungan utama</span></a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/img/logo-sumuni.png" alt="" />
+      <span class="brand-text">Hydroponic Learning Site<span class="ms" lang="ms">Laman Pembelajaran Hidroponik</span></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Choose language / Pilih bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="my" aria-pressed="false">MY</button>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span>Welcome</span><span class="ms" lang="ms">Selamat Datang</span></a>
+      <a href="pakchoi.html"><span>Pak Choi</span><span class="ms" lang="ms">Pak Choi</span></a>
+      <a href="routine.html"><span>Routine</span><span class="ms" lang="ms">Rutin</span></a>
+      <a href="kratky.html"><span>Kratky</span><span class="ms" lang="ms">Kratky</span></a>
+      <a href="nft.html"><span>NFT</span><span class="ms" lang="ms">NFT</span></a>
+      <a href="board.html"><span>Task Board</span><span class="ms" lang="ms">Papan Tugas</span></a>
+      <a href="cards.html"><span>Flash Cards</span><span class="ms" lang="ms">Kad Visual</span></a>
+      <a href="problem-solving.html"><span>Problem Solving</span><span class="ms" lang="ms">Penyelesaian Masalah</span></a>
+      <a href="checkin.html" aria-current="page"><span>Check-in</span><span class="ms" lang="ms">Semakan</span></a>
+      <a href="safety.html"><span>Safety</span><span class="ms" lang="ms">Keselamatan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Plant Check-in <span class="ms" lang="ms">Semakan Tumbuhan</span></h1>
+
+  <div class="card goal">
+    <span class="tag">Your turn</span>
+    <p class="big-text today">Today: we look at the plant and share one thing.<span class="ms" lang="ms">Hari ini: kita melihat tumbuhan dan berkongsi satu perkara.</span></p>
+    <p class="big-text">We can look at the plant and share one thing we noticed.<span class="ms" lang="ms">Kita boleh melihat tumbuhan dan berkongsi satu perkara yang awak perhatikan.</span></p>
+    <p class="big-text">You can answer by speaking, pointing, choosing a picture, drawing, or asking an adult to help.<span class="ms" lang="ms">Awak boleh menjawab dengan bercakap, menunjuk, memilih gambar, melukis, atau meminta orang dewasa membantu.</span></p>
+  </div>
+
+  <div class="card" data-answer-read data-read-section>
+    <span class="tag">Question 1</span>
+    <h2>Which system did we look at? <span class="ms" lang="ms">Sistem manakah yang kita lihat?</span></h2>
+    <div class="choices" data-choices role="group" aria-label="Which system did we look at?">
+      <button class="choice" type="button" data-label="Kratky"><svg class="icon" aria-hidden="true"><use href="#i-kratky"></use></svg><span>Kratky</span><span class="ms" lang="ms">Kratky</span></button>
+      <button class="choice" type="button" data-label="NFT"><svg class="icon" aria-hidden="true"><use href="#i-nft"></use></svg><span>NFT</span><span class="ms" lang="ms">NFT</span></button>
+      <button class="choice" type="button" data-label="Not sure"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg><span>Not sure</span><span class="ms" lang="ms">Tidak pasti</span></button>
+    </div>
+    <p class="choice-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="card" data-answer-read data-read-section>
+    <span class="tag">Question 2</span>
+    <h2>What did you notice? <span class="ms" lang="ms">Apa yang awak perhatikan?</span></h2>
+    <div class="choices" data-choices role="group" aria-label="What did you notice?">
+      <button class="choice" type="button" data-label="A leaf"><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg><span>A leaf</span><span class="ms" lang="ms">Sehelai daun</span></button>
+      <button class="choice" type="button" data-label="The plant"><svg class="icon" aria-hidden="true"><use href="#i-plant"></use></svg><span>The plant</span><span class="ms" lang="ms">Tumbuhan</span></button>
+      <button class="choice" type="button" data-label="Water"><svg class="icon" aria-hidden="true"><use href="#i-droplet"></use></svg><span>Water</span><span class="ms" lang="ms">Air</span></button>
+      <button class="choice" type="button" data-label="Something else"><svg class="icon" aria-hidden="true"><use href="#i-dots"></use></svg><span>Something else</span><span class="ms" lang="ms">Lain-lain</span></button>
+      <button class="choice" type="button" data-label="Not sure"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg><span>Not sure</span><span class="ms" lang="ms">Tidak pasti</span></button>
+    </div>
+    <p class="choice-msg" aria-live="polite"></p>
+  </div>
+
+
+  <div class="card" data-answer-read data-read-section>
+    <span class="tag">Question 3</span>
+    <h2>How did the plant change? <span class="ms" lang="ms">Bagaimanakah tumbuhan itu berubah?</span></h2>
+    <div class="choices" data-choices role="group" aria-label="How did the plant change?">
+      <button class="choice" type="button" data-label="More leaves"><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg><span>More leaves</span><span class="ms" lang="ms">Lebih banyak daun</span></button>
+      <button class="choice" type="button" data-label="Longer roots"><svg class="icon" aria-hidden="true"><use href="#i-roots"></use></svg><span>Longer roots</span><span class="ms" lang="ms">Akar yang lebih panjang</span></button>
+      <button class="choice" type="button" data-label="Water went down"><svg class="icon" aria-hidden="true"><use href="#i-water-down"></use></svg><span>Water went down</span><span class="ms" lang="ms">Air turun</span></button>
+      <button class="choice" type="button" data-label="Not sure"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg><span>Not sure</span><span class="ms" lang="ms">Tidak pasti</span></button>
+    </div>
+    <p class="choice-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="card" data-answer-read data-read-section>
+    <span class="tag">Question 4</span>
+    <h2>What would you like next time? <span class="ms" lang="ms">Apa yang awak mahu lain kali?</span></h2>
+    <div class="choices" data-choices role="group" aria-label="What would you like next time?">
+      <button class="choice" type="button" data-label="See the plant"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>See the plant</span><span class="ms" lang="ms">Lihat tumbuhan</span></button>
+      <button class="choice" type="button" data-label="Help with a step"><svg class="icon" aria-hidden="true"><use href="#i-hand"></use></svg><span>Help with a step</span><span class="ms" lang="ms">Tolong satu langkah</span></button>
+      <button class="choice" type="button" data-label="Watch it grow"><svg class="icon" aria-hidden="true"><use href="#i-plant2"></use></svg><span>Watch it grow</span><span class="ms" lang="ms">Perhatikan ia berkembang</span></button>
+      <button class="choice" type="button" data-label="Take a break"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg><span>Take a break</span><span class="ms" lang="ms">Berehat</span></button>
+    </div>
+    <p class="choice-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="card" data-answer-read data-read-section>
+    <span class="tag">One feeling</span>
+    <h2>How did you feel today? <span class="ms" lang="ms">Bagaimana perasaan awak hari ini?</span></h2>
+    <p class="big-text">Tap one face. Every feeling is okay.<span class="ms" lang="ms">Satu muka. Setiap perasaan adalah okey.</span></p>
+    <div class="choices" data-choices data-thanks="Thank you for telling us." data-thanks-ms="Terima kasih kerana memberitahu kami." role="group" aria-label="How did you feel today?">
+      <button class="choice" type="button" data-label="Happy"><svg class="icon" aria-hidden="true"><use href="#i-mood-happy"></use></svg><span>Happy</span><span class="ms" lang="ms">Gembira</span></button>
+      <button class="choice" type="button" data-label="Okay"><svg class="icon" aria-hidden="true"><use href="#i-mood-neutral"></use></svg><span>Okay</span><span class="ms" lang="ms">Okey</span></button>
+      <button class="choice" type="button" data-label="Tired"><svg class="icon" aria-hidden="true"><use href="#i-face-tired"></use></svg><span>Tired</span><span class="ms" lang="ms">Penat</span></button>
+    </div>
+    <p class="choice-msg" aria-live="polite"></p>
+  </div>
+
+  <details class="teacher">
+    <summary>Teacher notes<span class="ms" lang="ms">Nota guru</span></summary>
+    <div class="teacher-body">
+<ul>
+      <li>This page is for the activity. It does not store student answers, and nothing here is scored.</li>
+      <li>The feeling question closes the session. The tap is not stored or shown to anyone else.</li>
+      <li>If you later add a Google Form, use it only when online and check its access settings first.</li>
+      <li>Any answer is a valid answer, including "not sure".</li>
+    </ul>
+  </div>
+  </details>
+<nav class="page-nav" aria-label="Page navigation">
+  <a class="btn btn-quiet" href="problem-solving.html">Back: Problem Solving <span class="ms" lang="ms">Kembali: Penyelesaian Masalah</span></a>
+  <a class="btn btn-primary" href="safety.html">Next: Safety <span class="ms" lang="ms">Seterusnya: Keselamatan</span></a>
+</nav>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <div class="foot-partners" role="list" aria-label="Project partners">
+      <div class="partner" role="listitem">
+        <img class="sdg-en" src="assets/img/ppmp-en.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <img class="sdg-ms" src="assets/img/ppmp-ms.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <span class="partner-name">APPGM-SDG</span>
+        <span class="partner-role">Funder<span class="ms" lang="ms">Pembiaya</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-sfe.png" alt="Social Farming Enterprise PLT." />
+        <span class="partner-name">Social Farming Enterprise PLT.</span>
+        <span class="partner-role">Solution provider<span class="ms" lang="ms">Penyedia penyelesaian</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-smc.png" alt="Seri Mengasih Centre" />
+        <span class="partner-name">Seri Mengasih Centre</span>
+        <span class="partner-role">Beneficiary<span class="ms" lang="ms">Penerima manfaat</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-hmbp.png" alt="Hospital Mesra Bukit Padang" />
+        <span class="partner-name">Hospital Mesra Bukit Padang</span>
+        <span class="partner-dept">Child Intervention &amp; Enrichment Centre (CIEC)</span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-ums.png" alt="Universiti Malaysia Sabah" />
+        <span class="partner-name">Universiti Malaysia Sabah</span>
+        <span class="partner-dept">Faculty of Education and Sport Studies (FPPS)<span class="ms" lang="ms">Fakulti Pendidikan dan Pengajian Sukan (FPPS)</span></span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p>Learning site only. No student records or scores are stored here.</p>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="print.html">Printable copy <span class="ms" lang="ms">Salinan bercetak</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="strip no-print" role="region" aria-label="Choice strip">
+  <p class="strip-msg" aria-live="polite"></p>
+  <div class="strip-btns">
+    <button type="button" data-msg="Help is coming. An adult will help you.">
+      <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+      <span>Help</span><span class="ms" lang="ms">Bantuan</span>
+    </button>
+    <button type="button" data-msg="Take a break. You can come back later.">
+      <svg class="icon" aria-hidden="true"><use href="#i-break"></use></svg>
+      <span>Break</span><span class="ms" lang="ms">Berehat</span>
+    </button>
+    <button type="button" data-msg="You can watch. Watching is part of the activity.">
+      <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+      <span>Watch</span><span class="ms" lang="ms">Memerhati</span>
+    </button>
+    <button type="button" data-msg="Your turn. Try a step if you want.">
+      <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+      <span>My turn</span><span class="ms" lang="ms">Giliran saya</span>
+    </button>
+    <button type="button" data-msg="Finished. We tidy up and wash our hands.">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span>Finished</span><span class="ms" lang="ms">Selesai</span>
+    </button>
+  </div>
+</div>
+
+<div class="viewer" id="trouble-detail" role="dialog" aria-modal="true" aria-label="Problem solving detail" hidden>
+  <div class="viewer-panel">
+    <button class="viewer-close" type="button">Close <span class="ms" lang="ms">Tutup</span></button>
+    <h2 class="detail-title"></h2>
+    <img class="detail-img" src="assets/img/problem-disease.png" alt="" hidden />
+    <div class="detail-body">
+      <div class="detail-row"><strong class="detail-label">What it is<span class="ms" lang="ms">Apa itu</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Effect<span class="ms" lang="ms">Kesannya</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">How to fix<span class="ms" lang="ms">Cara atasi</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Care tasks<span class="ms" lang="ms">Tugas jaga</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

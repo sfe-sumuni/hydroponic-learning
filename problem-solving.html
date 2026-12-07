@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Problem Solving — Hydroponic Learning Site</title>
+<meta name="description" content="Visual problem-solving cards for pak choi: diseases, pests, missing nutrients, water quality and keeping pests away. Tap a card to hear it." data-title-ms="Penyelesaian Masalah — Laman Pembelajaran Hidroponik" />
+<link rel="icon" href="assets/img/logo-smc.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10.5 4.5 20 4.5c0 8.5-6 15-15.5 15z"/><path d="M4.5 19.5c3.2-3.4 6.6-5.7 10.5-7.2"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.4a4.4 4.4 0 0 0 7.2 0"/><path d="M9 9.6v.4"/><path d="M15 9.6v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.6 4 5.1v13.2c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5.1c-3.5-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4l5.1 5.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.3 3.7v1.4"/><path d="M12.7 17.4v.4"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M9.5 6v12"/><path d="M14.5 6v12"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L11.5 18.5v-13L7.4 9.5H4z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h10a2 2 0 1 0-2-2"/><path d="M4 12h14a2 2 0 1 1-2 2"/><path d="M3 16h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v4"/><path d="M17 17H7v-4"/><path d="M14 4l3 3-3 3"/><path d="M10 20l-3-3 3-3"/></symbol>
+  <symbol id="i-kratky" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 9h18v2H3z"/><path d="M8.5 9V6M15.5 9V6"/><path d="M8.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M15.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M8.5 13v4.5M15.5 13v4.5"/><path d="M5 15h14"/></symbol>
+  <symbol id="i-nft" viewBox="0 0 24 24"><path d="M3 12h18v6H3z"/><path d="M6.5 12V9M12 12V9M17.5 12V9"/><path d="M6.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M12 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M17.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M4 15c2-1.2 4 1.2 6 0s4 1.2 6 0 4 1.2 4 0"/></symbol>
+  <symbol id="i-water-down" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M7 10h10" stroke-dasharray="2 2"/><path d="M5 15h14"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-seq" viewBox="0 0 24 24"><path d="M5 6h11M5 12h8M5 18h11"/><path d="M18 4l3 2-3 2M18 16l3 2-3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="en">Skip to the main content</span><span class="ms" lang="ms">Langkau ke kandungan utama</span></a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/img/logo-sumuni.png" alt="" />
+      <span class="brand-text">Hydroponic Learning Site<span class="ms" lang="ms">Laman Pembelajaran Hidroponik</span></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Choose language / Pilih bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="my" aria-pressed="false">MY</button>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span>Welcome</span><span class="ms" lang="ms">Selamat Datang</span></a>
+      <a href="pakchoi.html"><span>Pak Choi</span><span class="ms" lang="ms">Pak Choi</span></a>
+      <a href="routine.html"><span>Routine</span><span class="ms" lang="ms">Rutin</span></a>
+      <a href="kratky.html"><span>Kratky</span><span class="ms" lang="ms">Kratky</span></a>
+      <a href="nft.html"><span>NFT</span><span class="ms" lang="ms">NFT</span></a>
+      <a href="board.html"><span>Task Board</span><span class="ms" lang="ms">Papan Tugas</span></a>
+      <a href="cards.html"><span>Flash Cards</span><span class="ms" lang="ms">Kad Visual</span></a>
+      <a href="problem-solving.html" aria-current="page"><span>Problem Solving</span><span class="ms" lang="ms">Penyelesaian Masalah</span></a>
+      <a href="checkin.html"><span>Check-in</span><span class="ms" lang="ms">Semakan</span></a>
+      <a href="safety.html"><span>Safety</span><span class="ms" lang="ms">Keselamatan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Problem Solving <span class="ms" lang="ms">Penyelesaian Masalah</span></h1>
+  <p class="lede">Tap a picture to see the problem and what an adult can do.<span class="ms" lang="ms">Ketuk gambar untuk melihat masalah dan apa yang orang dewasa boleh buat.</span></p>
+  <div class="callout">
+    <p>Do you want to see how pak choi grows?<span class="ms" lang="ms">Awak mahu lihat bagaimana pak choi tumbuh?</span></p>
+    <p><a class="btn btn-primary" href="pakchoi.html#growth-timeline">See growth<span class="ms" lang="ms">Lihat pertumbuhan</span></a></p>
+  </div>
+  <p class="lede">You can just look. Watching is part of learning.<span class="ms" lang="ms">Awak boleh sekadar melihat. Memerhati juga sebahagian daripada pembelajaran.</span></p>
+
+  <div class="callout">
+    <p>Tell an adult if something looks different. Do not touch the water, tools or wires.<span class="ms" lang="ms">Beritahu orang dewasa jika ada sesuatu yang nampak berbeza. Jangan sentuh air, alat atau wayar.</span></p>
+  </div>
+
+  <section class="card-group">
+    <h2>Plant diseases <span class="ms" lang="ms">Penyakit tumbuhan</span></h2>
+<div class="section-intro">
+      <img src="assets/img/problems/leafspot-effect.png" alt="A leaf with brown spots." />
+      <p class="lede">A plant disease makes a plant sick. You may see spots, a soft stem or pale leaves. Tell an adult. Do not touch the plant.<span class="ms" lang="ms">Penyakit membuat pokok sakit. Awak mungkin nampak tompok, batang lembut atau daun pucat. Beritahu orang dewasa. Jangan sentuh pokok.</span></p>
+    </div>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/softrot-effect.png" data-img-what="assets/img/problems/softrot-what.png" data-img-effect="assets/img/problems/softrot-effect.png" data-img-fix="assets/img/problems/softrot-fix.png" data-read-en="Bacterial soft rot. The stem becomes soft and watery. Remove the infected plant and clean the tools." data-read-ms="Reput basah. Batang menjadi lembut dan berair. Buang tumbuhan yang dijangkiti dan bersihkan alat." data-detail-what-en="Bacterial soft rot" data-detail-what-ms="Reput basah" data-detail-effect-en="The stem turns soft and watery" data-detail-effect-ms="Batang menjadi lembut dan berair" data-detail-fix-en="Remove the sick plant. Clean the tools." data-detail-fix-ms="Buang pokok yang sakit. Bersihkan alat.">
+        <img src="assets/img/problems/softrot-effect.png" alt="Bacterial soft rot" />
+        <strong>Soft rot<span class="ms" lang="ms">Reput basah</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/mildew-effect.png" data-img-what="assets/img/problems/mildew-what.png" data-img-effect="assets/img/problems/mildew-effect.png" data-img-fix="assets/img/problems/mildew-fix.png" data-read-en="Downy mildew. Pale spots appear on the leaves. Keep the leaves dry and let air move around the plants." data-read-ms="Kulat downy. Tompok pucat muncul pada daun. Kekalkan daun kering dan biarkan udara bergerak." data-detail-what-en="Downy mildew" data-detail-what-ms="Kulat downy" data-detail-effect-en="Pale spots appear on the leaves" data-detail-effect-ms="Tompok pucat muncul pada daun" data-detail-fix-en="Keep leaves dry. Let air move around the plants." data-detail-fix-ms="Kekalkan daun kering. Biarkan udara bergerak.">
+        <img src="assets/img/problems/mildew-effect.png" alt="Downy mildew" />
+        <strong>Downy mildew<span class="ms" lang="ms">Kulat downy</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/blackrot-effect.png" data-img-what="assets/img/problems/blackrot-what.png" data-img-effect="assets/img/problems/blackrot-effect.png" data-img-fix="assets/img/problems/blackrot-fix.png" data-read-en="Black rot. Dark edges appear on the leaves. Take off the damaged leaves." data-read-ms="Reput hitam. Tepi daun menjadi gelap. Tanggalkan daun yang rosak." data-detail-what-en="Black rot" data-detail-what-ms="Reput hitam" data-detail-effect-en="The leaf edges turn dark" data-detail-effect-ms="Tepi daun menjadi gelap" data-detail-fix-en="Take off the damaged leaves." data-detail-fix-ms="Tanggalkan daun yang rosak.">
+        <img src="assets/img/problems/blackrot-effect.png" alt="Black rot" />
+        <strong>Black rot<span class="ms" lang="ms">Reput hitam</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/dampingoff-effect.png" data-img-what="assets/img/problems/dampingoff-what.png" data-img-effect="assets/img/problems/dampingoff-effect.png" data-img-fix="assets/img/problems/dampingoff-fix.png" data-read-en="Damping off. Young seedlings fall over. Give each seed space and do not add too much water." data-read-ms="Layap anak benih. Anak pokok tumbang. Beri ruang kepada biji benih dan jangan tambah terlalu banyak air." data-detail-what-en="Damping off" data-detail-what-ms="Layap benih" data-detail-effect-en="Young seedlings fall over" data-detail-effect-ms="Anak pokok tumbang" data-detail-fix-en="Give seeds space. Do not add too much water." data-detail-fix-ms="Beri ruang kepada biji. Jangan tambah terlalu banyak air.">
+        <img src="assets/img/problems/dampingoff-effect.png" alt="Damping off" />
+        <strong>Damping off<span class="ms" lang="ms">Layap benih</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/leafspot-effect.png" data-img-what="assets/img/problems/leafspot-what.png" data-img-effect="assets/img/problems/leafspot-effect.png" data-img-fix="assets/img/problems/leafspot-fix.png" data-read-en="Alternaria leaf spot. Brown spots appear on leaves. Remove the damaged leaf." data-read-ms="Bintik daun Alternaria. Bintik perang muncul pada daun. Buang daun yang rosak." data-detail-what-en="Alternaria leaf spot" data-detail-what-ms="Bintik daun Alternaria" data-detail-effect-en="Brown spots appear on leaves" data-detail-effect-ms="Bintik perang muncul pada daun" data-detail-fix-en="Remove the damaged leaf." data-detail-fix-ms="Buang daun yang rosak.">
+        <img src="assets/img/problems/leafspot-effect.png" alt="Alternaria leaf spot" />
+        <strong>Leaf spot<span class="ms" lang="ms">Bintik daun</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card-group">
+    <h2>Pests <span class="ms" lang="ms">Perosak</span></h2>
+<div class="section-intro">
+      <img src="assets/img/problems/caterpillar-what.png" alt="A caterpillar on a leaf." />
+      <p class="lede">A pest is a small insect that eats the plant. You may see insects or holes in the leaves. An adult will help.<span class="ms" lang="ms">Perosak ialah serangga kecil yang memakan pokok. Awak mungkin nampak serangga atau lubang pada daun. Orang dewasa akan membantu.</span></p>
+    </div>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/caterpillar-effect.png" data-img-what="assets/img/problems/caterpillar-what.png" data-img-effect="assets/img/problems/caterpillar-effect.png" data-img-fix="assets/img/problems/caterpillar-fix.png" data-read-en="Caterpillars. You can see them on the leaves. An adult can pick them off." data-read-ms="Ulat beluncas. Awak boleh nampak pada daun. Orang dewasa boleh memungutnya." data-detail-what-en="Caterpillars" data-detail-what-ms="Ulat beluncas" data-detail-effect-en="You can see them on the leaves" data-detail-effect-ms="Awak boleh nampak ulat pada daun" data-detail-fix-en="An adult picks them off." data-detail-fix-ms="Orang dewasa memungutnya.">
+        <img src="assets/img/problems/caterpillar-effect.png" alt="Caterpillars" />
+        <strong>Caterpillars<span class="ms" lang="ms">Ulat beluncas</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/aphid-effect.png" data-img-what="assets/img/problems/aphid-what.png" data-img-effect="assets/img/problems/aphid-effect.png" data-img-fix="assets/img/problems/aphid-fix.png" data-read-en="Aphids. Small green insects cluster on new leaves. An adult puts a yellow sticky card nearby." data-read-ms="Kutu daun. Serangga hijau kecil berkumpul pada daun baru. Orang dewasa meletak kad kuning melekit di sebelahnya." data-detail-what-en="Aphids" data-detail-what-ms="Kutu daun" data-detail-effect-en="Small insects cluster on new leaves" data-detail-effect-ms="Serangga kecil berkumpul pada daun baru" data-detail-fix-en="An adult puts a yellow sticky card nearby." data-detail-fix-ms="Orang dewasa meletak kad kuning melekit.">
+        <img src="assets/img/problems/aphid-effect.png" alt="Aphids" />
+        <strong>Aphids<span class="ms" lang="ms">Kutu daun</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/whitefly-effect.png" data-img-what="assets/img/problems/whitefly-what.png" data-img-effect="assets/img/problems/whitefly-effect.png" data-img-fix="assets/img/problems/whitefly-fix.png" data-read-en="Whiteflies. Tiny white insects fly up when the leaf moves. Tell an adult." data-read-ms="Lalat putih. Serangga putih kecil terbang apabila daun bergerak. Beritahu orang dewasa." data-detail-what-en="Whiteflies" data-detail-what-ms="Lalat putih" data-detail-effect-en="Tiny white insects fly up" data-detail-effect-ms="Serangga putih kecil terbang" data-detail-fix-en="Tell an adult." data-detail-fix-ms="Beritahu orang dewasa.">
+        <img src="assets/img/problems/whitefly-effect.png" alt="Whiteflies" />
+        <strong>Whiteflies<span class="ms" lang="ms">Lalat putih</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/leafminer-effect.png" data-img-what="assets/img/problems/leafminer-what.png" data-img-effect="assets/img/problems/leafminer-effect.png" data-img-fix="assets/img/problems/leafminer-fix.png" data-read-en="Leafminers. You can see pale lines inside the leaf. An adult removes that leaf." data-read-ms="Ulat pelombong daun. Garis pucat kelihatan dalam daun. Orang dewasa membuang daun itu." data-detail-what-en="Leafminers" data-detail-what-ms="Ulat pelombong daun" data-detail-effect-en="Pale lines appear inside leaves" data-detail-effect-ms="Garis pucat muncul dalam daun" data-detail-fix-en="An adult removes that leaf." data-detail-fix-ms="Orang dewasa membuang daun itu.">
+        <img src="assets/img/problems/leafminer-effect.png" alt="Leafminers" />
+        <strong>Leafminers<span class="ms" lang="ms">Pelombong daun</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/thrips-effect.png" data-img-what="assets/img/problems/thrips-what.png" data-img-effect="assets/img/problems/thrips-effect.png" data-img-fix="assets/img/problems/thrips-fix.png" data-read-en="Thrips. Thin marks and silver patches appear on leaves. An adult checks the crop." data-read-ms="Kutu thrips. Garis nipis dan tompok perak muncul pada daun. Orang dewasa memeriksa tanaman." data-detail-what-en="Thrips" data-detail-what-ms="Kutu thrips" data-detail-effect-en="Thin silver marks appear on leaves" data-detail-effect-ms="Garis dan tompok perak muncul pada daun" data-detail-fix-en="An adult checks the crop." data-detail-fix-ms="Orang dewasa memeriksa tanaman.">
+        <img src="assets/img/problems/thrips-effect.png" alt="Thrips" />
+        <strong>Thrips<span class="ms" lang="ms">Kutu thrips</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card-group">
+    <h2>Missing nutrients <span class="ms" lang="ms">Kekurangan nutrien</span></h2>
+<div class="section-intro">
+      <img src="assets/img/problems/nitrogen-effect.png" alt="A pale yellow leaf." />
+      <p class="lede">A plant needs food in the water. When food is missing, the leaves change colour. An adult checks the water.<span class="ms" lang="ms">Pokok memerlukan makanan dalam air. Apabila makanan kurang, daun bertukar warna. Orang dewasa menyemak air.</span></p>
+    </div>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/nitrogen-effect.png" data-img-what="assets/img/problems/nitrogen-what.png" data-img-effect="assets/img/problems/nitrogen-effect.png" data-img-fix="assets/img/problems/nitrogen-fix.png" data-read-en="Not enough nitrogen. Old leaves turn pale yellow. An adult adds nutrient A and B." data-read-ms="Kurang nitrogen. Daun lama menjadi kuning pucat. Orang dewasa menambah nutrien A dan B." data-detail-what-en="Not enough nitrogen" data-detail-what-ms="Kurang nitrogen" data-detail-effect-en="Old leaves turn pale yellow" data-detail-effect-ms="Daun lama menjadi kuning pucat" data-detail-fix-en="An adult adds nutrient A and B." data-detail-fix-ms="Orang dewasa menambah nutrien A dan B.">
+        <img src="assets/img/problems/nitrogen-effect.png" alt="Not enough nitrogen" />
+        <strong>Nitrogen<span class="ms" lang="ms">Nitrogen</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/phosphorus-effect.png" data-img-what="assets/img/problems/phosphorus-what.png" data-img-effect="assets/img/problems/phosphorus-effect.png" data-img-fix="assets/img/problems/phosphorus-fix.png" data-read-en="Not enough phosphorus. Leaves may look dark purple. An adult checks the nutrient mix." data-read-ms="Kurang fosforus. Daun mungkin nampak ungu gelap. Orang dewasa semak campuran nutrien." data-detail-what-en="Not enough phosphorus" data-detail-what-ms="Kurang fosforus" data-detail-effect-en="Leaves may look dark purple" data-detail-effect-ms="Daun mungkin nampak ungu gelap" data-detail-fix-en="An adult checks the nutrient mix." data-detail-fix-ms="Orang dewasa semak campuran nutrien.">
+        <img src="assets/img/problems/phosphorus-effect.png" alt="Not enough phosphorus" />
+        <strong>Phosphorus<span class="ms" lang="ms">Fosforus</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/potassium-effect.png" data-img-what="assets/img/problems/potassium-what.png" data-img-effect="assets/img/problems/potassium-effect.png" data-img-fix="assets/img/problems/potassium-fix.png" data-read-en="Not enough potassium. Leaf edges look burnt. An adult checks the water reading." data-read-ms="Kurang kalium. Tepi daun nampak terbakar. Orang dewasa semak bacaan air." data-detail-what-en="Not enough potassium" data-detail-what-ms="Kurang kalium" data-detail-effect-en="Leaf edges look burnt" data-detail-effect-ms="Tepi daun nampak terbakar" data-detail-fix-en="An adult checks the water reading." data-detail-fix-ms="Orang dewasa semak bacaan air.">
+        <img src="assets/img/problems/potassium-effect.png" alt="Not enough potassium" />
+        <strong>Potassium<span class="ms" lang="ms">Kalium</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/magnesium-effect.png" data-img-what="assets/img/problems/magnesium-what.png" data-img-effect="assets/img/problems/magnesium-effect.png" data-img-fix="assets/img/problems/magnesium-fix.png" data-read-en="Not enough magnesium. Yellow lines appear between the leaf veins. An adult adds Epsom salt." data-read-ms="Kurang magnesium. Garis kuning muncul antara urat daun. Orang dewasa menambah garam Epsom." data-detail-what-en="Not enough magnesium" data-detail-what-ms="Kurang magnesium" data-detail-effect-en="Yellow lines appear between the veins" data-detail-effect-ms="Garis kuning muncul antara urat daun" data-detail-fix-en="An adult adds Epsom salt." data-detail-fix-ms="Orang dewasa menambah garam Epsom.">
+        <img src="assets/img/problems/magnesium-effect.png" alt="Not enough magnesium" />
+        <strong>Magnesium<span class="ms" lang="ms">Magnesium</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/calcium-effect.png" data-img-what="assets/img/problems/calcium-what.png" data-img-effect="assets/img/problems/calcium-effect.png" data-img-fix="assets/img/problems/calcium-fix.png" data-read-en="Not enough calcium. New leaves have brown tips. An adult adds calcium." data-read-ms="Kurang kalsium. Daun baru hujungnya perang. Orang dewasa menambah kalsium." data-detail-what-en="Not enough calcium" data-detail-what-ms="Kurang kalsium" data-detail-effect-en="New leaves have brown tips" data-detail-effect-ms="Hujung daun baru menjadi perang" data-detail-fix-en="An adult adds calcium." data-detail-fix-ms="Orang dewasa menambah kalsium.">
+        <img src="assets/img/problems/calcium-effect.png" alt="Not enough calcium" />
+        <strong>Calcium<span class="ms" lang="ms">Kalsium</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card-group">
+    <h2>Water quality <span class="ms" lang="ms">Kualiti air</span></h2>
+<div class="section-intro">
+      <img src="assets/img/problems/ec-what.png" alt="An adult holding a meter at the water." />
+      <p class="lede">The water must be right for the plant. It can be too weak, too strong or too low. An adult checks it.<span class="ms" lang="ms">Air mesti sesuai untuk pokok. Air boleh terlalu lemah, terlalu kuat atau terlalu rendah. Orang dewasa menyemaknya.</span></p>
+    </div>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/ec-what.png" data-img-what="assets/img/problems/ec-what.png" data-img-effect="assets/img/problems/ec-effect.png" data-img-fix="assets/img/problems/ec-fix.png" data-read-en="Check EC. An adult uses a meter to see if the nutrient water is strong enough." data-read-ms="Semak EC. Orang dewasa guna alat pengukur untuk melihat sama ada air nutrien cukup kuat." data-detail-what-en="Check EC" data-detail-what-ms="Semak EC" data-detail-effect-en="The water may be too weak or too strong" data-detail-effect-ms="Air mungkin terlalu lemah atau terlalu kuat" data-detail-fix-en="An adult uses a meter." data-detail-fix-ms="Orang dewasa menggunakan alat pengukur.">
+        <img src="assets/img/problems/ec-what.png" alt="Check EC" />
+        <strong>Check EC<span class="ms" lang="ms">Semak EC</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/ph-what.png" data-img-what="assets/img/problems/ph-what.png" data-img-effect="assets/img/problems/ph-effect.png" data-img-fix="assets/img/problems/ph-fix.png" data-read-en="Check pH. An adult makes sure the water is not too acid or too alkaline." data-read-ms="Semak pH. Orang dewasa memastikan air tidak terlalu asid atau terlalu alkali." data-detail-what-en="Check pH" data-detail-what-ms="Semak pH" data-detail-effect-en="The water may be too acid or too alkaline" data-detail-effect-ms="Air mungkin terlalu asid atau terlalu alkali" data-detail-fix-en="An adult checks and adjusts the water." data-detail-fix-ms="Orang dewasa menyemak dan melaras air.">
+        <img src="assets/img/problems/ph-what.png" alt="Check pH" />
+        <strong>Check pH<span class="ms" lang="ms">Semak pH</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/water-what.png" data-img-what="assets/img/problems/water-what.png" data-img-effect="assets/img/problems/water-effect.png" data-img-fix="assets/img/problems/water-fix.png" data-read-en="Add water. The water in the tank must go round the whole system." data-read-ms="Tambah air. Air dalam tangki mesti bergerak melalui seluruh sistem." data-detail-what-en="Add water" data-detail-what-ms="Tambah air" data-detail-effect-en="The tank water runs low" data-detail-effect-ms="Air dalam tangki menjadi rendah" data-detail-fix-en="Keep the water moving round the system." data-detail-fix-ms="Pastikan air bergerak melalui sistem.">
+        <img src="assets/img/problems/water-what.png" alt="Add water" />
+        <strong>Add water<span class="ms" lang="ms">Tambah air</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card-group">
+    <h2>Keep pests away <span class="ms" lang="ms">Jauhkan perosak</span></h2>
+<div class="section-intro">
+      <img src="assets/img/problems/clean-what.png" alt="An adult cleaning growing equipment." />
+      <p class="lede">We can keep pests away before they come. Clean tools, space between plants and daily looking all help.<span class="ms" lang="ms">Kita boleh halang perosak sebelum ia masuk. Alat yang bersih, ruang antara pokok dan pemerhatian setiap hari membantu.</span></p>
+    </div>
+    <div class="grow-map">
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/keepout-what.png" data-img-what="assets/img/problems/keepout-what.png" data-img-effect="assets/img/problems/keepout-effect.png" data-img-fix="assets/img/problems/keepout-fix.png" data-read-en="First line of defence. Keep pests out of the greenhouse." data-read-ms="Barisan pertahanan pertama. Halang perosak daripada masuk ke rumah hijau." data-detail-what-en="First line of defence" data-detail-what-ms="Pertahanan pertama" data-detail-effect-en="Pests can enter the greenhouse" data-detail-effect-ms="Perosak boleh masuk ke rumah hijau" data-detail-fix-en="Close the gaps." data-detail-fix-ms="Tutup celah.">
+        <img src="assets/img/problems/keepout-what.png" alt="First line of defence" />
+        <strong>Keep them out<span class="ms" lang="ms">Halang masuk</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/spaceair-what.png" data-img-what="assets/img/problems/spaceair-what.png" data-img-effect="assets/img/problems/spaceair-effect.png" data-img-fix="assets/img/problems/spaceair-fix.png" data-read-en="Cultural control. Give plants space and keep air moving." data-read-ms="Kawalan budaya. Beri ruang kepada pokok dan biarkan udara bergerak." data-detail-what-en="Cultural control" data-detail-what-ms="Kawalan budaya" data-detail-effect-en="Crowded plants can get sick" data-detail-effect-ms="Pokok yang sesak boleh sakit" data-detail-fix-en="Give plants space and moving air." data-detail-fix-ms="Beri ruang dan udara yang bergerak.">
+        <img src="assets/img/problems/spaceair-what.png" alt="Cultural control" />
+        <strong>Space and air<span class="ms" lang="ms">Ruang dan udara</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/clean-what.png" data-img-what="assets/img/problems/clean-what.png" data-img-effect="assets/img/problems/clean-effect.png" data-img-fix="assets/img/problems/clean-fix.png" data-read-en="Sanitation. Clean the tools and the growing area." data-read-ms="Sanitasi. Bersihkan alat dan kawasan penanaman." data-detail-what-en="Sanitation" data-detail-what-ms="Sanitasi" data-detail-effect-en="Dirty tools can spread disease" data-detail-effect-ms="Alat kotor boleh menyebar penyakit" data-detail-fix-en="Clean the tools and the area." data-detail-fix-ms="Bersihkan alat dan kawasan.">
+        <img src="assets/img/problems/clean-what.png" alt="Sanitation" />
+        <strong>Clean up<span class="ms" lang="ms">Bersih</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/monitor-what.png" data-img-what="assets/img/problems/monitor-what.png" data-img-effect="assets/img/problems/monitor-effect.png" data-img-fix="assets/img/problems/monitor-fix.png" data-read-en="Monitoring. Look at the plants every day and tell an adult." data-read-ms="Pantau. Lihat pokok setiap hari dan beritahu orang dewasa." data-detail-what-en="Monitoring" data-detail-what-ms="Pantau" data-detail-effect-en="Problems can grow quietly" data-detail-effect-ms="Masalah boleh membesar diam-diam" data-detail-fix-en="Look every day. Tell an adult." data-detail-fix-ms="Lihat setiap hari. Beritahu orang dewasa.">
+        <img src="assets/img/problems/monitor-what.png" alt="Monitoring" />
+        <strong>Look every day<span class="ms" lang="ms">Lihat setiap hari</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+      <button class="grow-tile tap-read trouble-card" type="button" data-img="assets/img/problems/biocontrol-what.png" data-img-what="assets/img/problems/biocontrol-what.png" data-img-effect="assets/img/problems/biocontrol-effect.png" data-img-fix="assets/img/problems/biocontrol-fix.png" data-read-en="Biocontrol. An adult may use useful insects to control pests." data-read-ms="Biokawalan. Orang dewasa boleh guna serangga yang membantu mengawal perosak." data-detail-what-en="Biocontrol" data-detail-what-ms="Biokawalan" data-detail-effect-en="Pests can be controlled" data-detail-effect-ms="Perosak boleh dikawal" data-detail-fix-en="An adult uses useful insects." data-detail-fix-ms="Orang dewasa menggunakan serangga berguna.">
+        <img src="assets/img/problems/biocontrol-what.png" alt="Biocontrol" />
+        <strong>Useful insects<span class="ms" lang="ms">Serangga berguna</span></strong>
+        <span class="tile-hint">See detail<span class="ms" lang="ms">Lihat detail</span></span>
+      </button>
+    </div>
+  </section>
+
+  <details class="teacher">
+    <summary>Teacher notes<span class="ms" lang="ms">Nota guru</span></summary>
+    <div class="teacher-body">
+      <p><strong>Source and status.</strong> These pictures are the centre handouts supplied on 2026-11-30. The original image files were not available in the SFE or HMBP folders, so the wording here is a plain-language simplification. The Malay lines are drafted and need review by a Malay speaker before student use.</p>
+      <ul>
+        <li>Adults decide the action. Students point, watch, or tell an adult what they see.</li>
+        <li>Nutrient mixing, EC and pH meters, scissors and pest products stay with an adult.</li>
+        <li>This is a calm recognition page, not a test. There is no score and nothing is stored.</li>
+        <li>If you supply the original handout images, swap them in and keep the same tap-to-read wording.</li>
+      </ul>
+    </div>
+  </details>
+
+<nav class="page-nav" aria-label="Page navigation">
+  <a class="btn btn-quiet" href="cards.html">Back: Flash Cards <span class="ms" lang="ms">Kembali: Kad Visual</span></a>
+  <a class="btn btn-primary" href="checkin.html">Next: Check-in <span class="ms" lang="ms">Seterusnya: Semakan</span></a>
+</nav>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <div class="foot-partners" role="list" aria-label="Project partners">
+      <div class="partner" role="listitem">
+        <img class="sdg-en" src="assets/img/ppmp-en.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <img class="sdg-ms" src="assets/img/ppmp-ms.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <span class="partner-name">APPGM-SDG</span>
+        <span class="partner-role">Funder<span class="ms" lang="ms">Pembiaya</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-sfe.png" alt="Social Farming Enterprise PLT." />
+        <span class="partner-name">Social Farming Enterprise PLT.</span>
+        <span class="partner-role">Solution provider<span class="ms" lang="ms">Penyedia penyelesaian</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-smc.png" alt="Seri Mengasih Centre" />
+        <span class="partner-name">Seri Mengasih Centre</span>
+        <span class="partner-role">Beneficiary<span class="ms" lang="ms">Penerima manfaat</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-hmbp.png" alt="Hospital Mesra Bukit Padang" />
+        <span class="partner-name">Hospital Mesra Bukit Padang</span>
+        <span class="partner-dept">Child Intervention &amp; Enrichment Centre (CIEC)</span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-ums.png" alt="Universiti Malaysia Sabah" />
+        <span class="partner-name">Universiti Malaysia Sabah</span>
+        <span class="partner-dept">Faculty of Education and Sport Studies (FPPS)<span class="ms" lang="ms">Fakulti Pendidikan dan Pengajian Sukan (FPPS)</span></span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p>Learning site only. No student records or scores are stored here.</p>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="print.html">Printable copy <span class="ms" lang="ms">Salinan bercetak</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="strip no-print" role="region" aria-label="Choice strip">
+  <p class="strip-msg" aria-live="polite"></p>
+  <div class="strip-btns">
+    <button type="button" data-msg="Help is coming. An adult will help you."><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg><span>Help</span><span class="ms" lang="ms">Bantuan</span></button>
+    <button type="button" data-msg="Take a break. You can come back later."><svg class="icon" aria-hidden="true"><use href="#i-break"></use></svg><span>Break</span><span class="ms" lang="ms">Berehat</span></button>
+    <button type="button" data-msg="You can watch. Watching is part of the activity."><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Watch</span><span class="ms" lang="ms">Memerhati</span></button>
+    <button type="button" data-msg="Your turn. Try a step if you want."><svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg><span>My turn</span><span class="ms" lang="ms">Giliran saya</span></button>
+    <button type="button" data-msg="Finished. We tidy up and wash our hands."><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Finished</span><span class="ms" lang="ms">Selesai</span></button>
+  </div>
+</div>
+
+<div class="viewer" id="trouble-detail" role="dialog" aria-modal="true" aria-label="Problem solving detail" hidden>
+  <div class="viewer-panel">
+    <button class="viewer-close" type="button">Close <span class="ms" lang="ms">Tutup</span></button>
+    <h2 class="detail-title"></h2>
+    <img class="detail-img" src="assets/img/problem-disease.png" alt="" hidden />
+    <div class="detail-body">
+      <div class="detail-row"><strong class="detail-label">What it is<span class="ms" lang="ms">Apa itu</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Effect<span class="ms" lang="ms">Kesannya</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">How to fix<span class="ms" lang="ms">Cara atasi</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+      <div class="detail-row"><strong class="detail-label">Care tasks<span class="ms" lang="ms">Tugas jaga</span></strong>
+        <img class="detail-row-img" alt="" hidden /><p class="detail-text"></p></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

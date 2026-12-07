@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-title-ms="Kad Visual — Laman Pembelajaran Hidroponik">Flash Cards — Hydroponic Learning Site</title>
+<meta name="description" content="Picture flash cards for every step of growing pak choi: prepare, plant, wait, harvest and clean. Tap a card to make it big and hear it read aloud." />
+<link rel="icon" href="assets/img/logo-smc.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10.5 4.5 20 4.5c0 8.5-6 15-15.5 15z"/><path d="M4.5 19.5c3.2-3.4 6.6-5.7 10.5-7.2"/></symbol>
+  <symbol id="i-hello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.4 14.4a4.4 4.4 0 0 0 7.2 0"/><path d="M9 9.6v.4"/><path d="M15 9.6v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.6 4 5.1v13.2c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5.1c-3.5-.5-6 0-8 1.5z"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6l5.6 3.4-5.6 3.4z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.4 15.4l5.1 5.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.5a2.7 2.7 0 1 1 3.3 3.7v1.4"/><path d="M12.7 17.4v.4"/></symbol>
+  <symbol id="i-break" viewBox="0 0 24 24"><path d="M9.5 6v12"/><path d="M14.5 6v12"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L11.5 18.5v-13L7.4 9.5H4z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6"/><path d="M17.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h10a2 2 0 1 0-2-2"/><path d="M4 12h14a2 2 0 1 1-2 2"/><path d="M3 16h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v4"/><path d="M17 17H7v-4"/><path d="M14 4l3 3-3 3"/><path d="M10 20l-3-3 3-3"/></symbol>
+  <symbol id="i-kratky" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M3 9h18v2H3z"/><path d="M8.5 9V6M15.5 9V6"/><path d="M8.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M15.5 6c-1.4-1-1.4-2.6 0-3.5 1.4.9 1.4 2.5 0 3.5Z"/><path d="M8.5 13v4.5M15.5 13v4.5"/><path d="M5 15h14"/></symbol>
+  <symbol id="i-nft" viewBox="0 0 24 24"><path d="M3 12h18v6H3z"/><path d="M6.5 12V9M12 12V9M17.5 12V9"/><path d="M6.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M12 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M17.5 9c-1.2-.9-1.2-2.4 0-3.3 1.2.9 1.2 2.4 0 3.3Z"/><path d="M4 15c2-1.2 4 1.2 6 0s4 1.2 6 0 4 1.2 4 0"/></symbol>
+  <symbol id="i-water-down" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M7 10h10" stroke-dasharray="2 2"/><path d="M5 15h14"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-2.5 0-4.5-1.8-5-4.5 2.7-.2 4.9 1.6 5 4.5Z"/><path d="M12 11c2.4 0 4.5-1.8 5-4.5-2.7-.2-4.9 1.6-5 4.5Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M2 12s3.7-6.2 10-6.2S22 12 22 12s-3.7 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-ready" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9"/></symbol>
+  <symbol id="i-seq" viewBox="0 0 24 24"><path d="M5 6h11M5 12h8M5 18h11"/><path d="M18 4l3 2-3 2M18 16l3 2-3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1 1 0 1 1 2 0V11"/><path d="M10 11V5.5a1 1 0 1 1 2 0V11"/><path d="M12 11V6.5a1 1 0 1 1 2 0V12"/><path d="M14 12V8.5a1 1 0 1 1 2 0V14c0 3-1.8 5-5 5s-5-1.8-5-4.5V11a1 1 0 1 1 2 0v2"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="en">Skip to the main content</span><span class="ms" lang="ms">Langkau ke kandungan utama</span></a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/img/logo-sumuni.png" alt="" />
+      <span class="brand-text">Hydroponic Learning Site<span class="ms" lang="ms">Laman Pembelajaran Hidroponik</span></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Choose language / Pilih bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="my" aria-pressed="false">MY</button>
+    </div>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span>Welcome</span><span class="ms" lang="ms">Selamat Datang</span></a>
+      <a href="pakchoi.html"><span>Pak Choi</span><span class="ms" lang="ms">Pak Choi</span></a>
+      <a href="routine.html"><span>Routine</span><span class="ms" lang="ms">Rutin</span></a>
+      <a href="kratky.html"><span>Kratky</span><span class="ms" lang="ms">Kratky</span></a>
+      <a href="nft.html"><span>NFT</span><span class="ms" lang="ms">NFT</span></a>
+      <a href="board.html"><span>Task Board</span><span class="ms" lang="ms">Papan Tugas</span></a>
+      <a href="cards.html" aria-current="page"><span>Flash Cards</span><span class="ms" lang="ms">Kad Visual</span></a>
+      <a href="problem-solving.html"><span>Problem Solving</span><span class="ms" lang="ms">Penyelesaian Masalah</span></a>
+      <a href="checkin.html"><span>Check-in</span><span class="ms" lang="ms">Semakan</span></a>
+      <a href="safety.html"><span>Safety</span><span class="ms" lang="ms">Keselamatan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Flash Cards <span class="ms" lang="ms">Kad Visual</span></h1>
+
+  <p class="lede">Tap a picture to make it big.<span class="ms" lang="ms">Ketuk gambar untuk membesarkannya.</span></p>
+  <p class="lede">Choose a system first.<span class="ms" lang="ms">Pilih sistem dahulu.</span></p>
+  <div class="system-switch" role="group" aria-label="Choose a system / Pilih sistem">
+    <button class="system-tab" type="button" data-system="kratky" aria-pressed="true"><span class="en">Kratky</span><span class="ms" lang="ms">Kratky</span></button>
+    <button class="system-tab" type="button" data-system="nft" aria-pressed="false"><span class="en">NFT</span><span class="ms" lang="ms">NFT</span></button>
+  </div>
+
+  <p class="lede">Use the arrows to see the next picture. Tap the speaker to hear it.<span class="ms" lang="ms">Guna anak panah untuk gambar seterusnya. Ketuk pembesar suara untuk mendengar.</span></p>
+
+  <div data-system-panel="kratky">
+  <div class="card-group">
+    <h2>The five stages <span class="ms" lang="ms">Lima peringkat</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Prepare — get the equipment ready." data-cap-ms="Sedia — sediakan peralatan."><img src="assets/img/cards/kanban-sedia.png" alt="The Prepare stage card." /><span>Prepare<span class="ms" lang="ms">Sedia</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Plant — start planting." data-cap-ms="Tanam — mula menanam."><img src="assets/img/cards/kanban-tanam.png" alt="The Plant stage card." /><span>Plant<span class="ms" lang="ms">Tanam</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Wait — care and watch." data-cap-ms="Tunggu — jaga dan perhatikan."><img src="assets/img/cards/kanban-tunggu.png" alt="The Wait stage card." /><span>Wait<span class="ms" lang="ms">Tunggu</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Harvest — pick the vegetables." data-cap-ms="Tuai — petik sayur."><img src="assets/img/cards/kanban-tuai.png" alt="The Harvest stage card." /><span>Harvest<span class="ms" lang="ms">Tuai</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Clean and tidy — wash and store." data-cap-ms="Kemas dan bersih — basuh dan simpan."><img src="assets/img/cards/kanban-kemas.png" alt="The Clean and Tidy stage card." /><span>Clean<span class="ms" lang="ms">Kemas</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Prepare stage finished. All the equipment is ready." data-cap-ms="Peringkat sedia selesai. Semua peralatan sudah disediakan."><img src="assets/img/cards/finish-sedia-tray.png" alt="A tray holding all the prepared equipment." /><span>Finished<span class="ms" lang="ms">Siap</span></span></button>
+    </div>
+  </div>
+
+  <div class="card-group">
+    <h2>1. Prepare <span class="ms" lang="ms">1. Sedia</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Take the container." data-cap-ms="Ambil bekas."><img src="assets/img/cards/s11.png" alt="A clean brown plastic container with a lid." /><span>Take the container<span class="ms" lang="ms">Ambil bekas</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Take the net pots." data-cap-ms="Ambil net pot."><img src="assets/img/cards/s12.png" alt="Two black net pots." /><span>Take the net pots<span class="ms" lang="ms">Ambil net pot</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Take the sponge." data-cap-ms="Ambil span."><img src="assets/img/cards/s13.png" alt="Two growing sponges." /><span>Take the sponge<span class="ms" lang="ms">Ambil span</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Take the seeds." data-cap-ms="Ambil biji benih."><img src="assets/img/cards/s14.png" alt="Seeds on a small plate." /><span>Take the seeds<span class="ms" lang="ms">Ambil biji benih</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Prepare the water." data-cap-ms="Sediakan air."><img src="assets/img/cards/s15.png" alt="A jug of clean water." /><span>Prepare the water<span class="ms" lang="ms">Sediakan air</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Prepare the water." data-cap-ms="Sediakan air."><img src="assets/img/cards/s15-air.png" alt="A measuring jug of clean water." /><span>Prepare the water<span class="ms" lang="ms">Sediakan air</span></span></button>
+    </div>
+  </div>
+
+  <div class="card-group">
+    <h2>2. Plant <span class="ms" lang="ms">2. Tanam</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Wet the sponge." data-cap-ms="Basahkan span."><img src="assets/img/cards/s21.png" alt="Hands wetting a sponge with water." /><span>Wet the sponge<span class="ms" lang="ms">Basahkan span</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Place the seeds." data-cap-ms="Letak biji benih."><img src="assets/img/cards/s22.png" alt="A seed placed on a sponge." /><span>Place the seeds<span class="ms" lang="ms">Letak biji benih</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Insert the sponge." data-cap-ms="Masukkan span."><img src="assets/img/cards/s23.png" alt="A sponge going into a net pot." /><span>Insert the sponge<span class="ms" lang="ms">Masukkan span</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Place in the container." data-cap-ms="Letak dalam bekas."><img src="assets/img/cards/s24.png" alt="Net pots in a Kratky container." /><span>Place in the container<span class="ms" lang="ms">Letak dalam bekas</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Close the lid." data-cap-ms="Tutup bekas."><img src="assets/img/cards/s25.png" alt="A covered Kratky container." /><span>Close the lid<span class="ms" lang="ms">Tutup bekas</span></span></button>
+    </div>
+  </div>
+
+  <div class="card-group">
+    <h2>3. Wait <span class="ms" lang="ms">3. Tunggu</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Wait for germination." data-cap-ms="Tunggu biji bercambah."><img src="assets/img/cards/s31.png" alt="Seeds starting to sprout on the sponges." /><span>Wait for germination<span class="ms" lang="ms">Tunggu biji bercambah</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Observe the seedlings." data-cap-ms="Lihat anak pokok."><img src="assets/img/cards/s32.png" alt="Small green seedlings on the sponges." /><span>Observe the seedlings<span class="ms" lang="ms">Lihat anak pokok</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Prepare nutrient water. An adult does this." data-cap-ms="Sediakan air nutrien. Orang dewasa yang buat."><img src="assets/img/cards/s33.png" alt="An adult preparing nutrient solution." /><span>Prepare nutrient water<span class="ms" lang="ms">Sediakan air nutrien</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Insert the net pots." data-cap-ms="Masukkan net pot."><img src="assets/img/cards/s34.png" alt="Net pots placed in the container lid." /><span>Insert the net pots<span class="ms" lang="ms">Masukkan net pot</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Add LECA balls." data-cap-ms="Tambah bebola leka."><img src="assets/img/cards/s35.png" alt="Clay balls placed on top of the sponge." /><span>Add LECA balls<span class="ms" lang="ms">Tambah bebola leka</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Observe the leaves." data-cap-ms="Lihat daun."><img src="assets/img/cards/s36.png" alt="Young pak choi plants growing in net pots." /><span>Observe the leaves<span class="ms" lang="ms">Lihat daun</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Observe the roots." data-cap-ms="Lihat akar."><img src="assets/img/cards/s37.png" alt="Hands lifting a lid to show white roots hanging into the water." /><span>Observe the roots<span class="ms" lang="ms">Lihat akar</span></span></button>
+    </div>
+  </div>
+
+  <div class="card-group">
+    <h2>4. Harvest <span class="ms" lang="ms">4. Tuai</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Observe the leaves." data-cap-ms="Lihat daun."><img src="assets/img/cards/s41.png" alt="Hands measuring a pak choi leaf with a ruler." /><span>Observe the leaves<span class="ms" lang="ms">Lihat daun</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Remove the vegetables." data-cap-ms="Keluarkan sayur."><img src="assets/img/cards/s42.png" alt="Lifting pak choi and net pots out of the container." /><span>Remove the vegetables<span class="ms" lang="ms">Keluarkan sayur</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Collect the vegetables." data-cap-ms="Kumpul sayur."><img src="assets/img/cards/s43.png" alt="Harvested pak choi in a basket." /><span>Collect the vegetables<span class="ms" lang="ms">Kumpul sayur</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Wash the vegetables." data-cap-ms="Basuh sayur."><img src="assets/img/cards/s44.png" alt="Washing leafy vegetables under running water." /><span>Wash the vegetables<span class="ms" lang="ms">Basuh sayur</span></span></button>
+    </div>
+  </div>
+
+  <div class="card-group">
+    <h2>5. Clean and tidy <span class="ms" lang="ms">5. Kemas dan bersih</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Wash the container." data-cap-ms="Basuh bekas."><img src="assets/img/cards/s51.png" alt="Washing the plastic container." /><span>Wash the container<span class="ms" lang="ms">Basuh bekas</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Wash the net pots." data-cap-ms="Basuh net pot."><img src="assets/img/cards/s52.png" alt="Washing net pots." /><span>Wash the net pots<span class="ms" lang="ms">Basuh net pot</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Store the equipment." data-cap-ms="Simpan barang."><img src="assets/img/cards/s53.png" alt="Clean equipment arranged neatly." /><span>Store the equipment<span class="ms" lang="ms">Simpan barang</span></span></button>
+    </div>
+  </div>
+
+
+
+  <div class="card-group">
+    <h2>Look closer <span class="ms" lang="ms">Lihat lebih dekat</span></h2>
+    <div class="card-grid">
+      <button class="card-thumb" type="button" data-cap-en="Nutrient A and B. An adult prepares these." data-cap-ms="Nutrien A dan B. Orang dewasa yang menyediakannya."><img src="assets/img/cards/nutrien-ab.png" alt="Nutrient A and B bottles." /><span>Nutrient A and B<span class="ms" lang="ms">Nutrien A dan B</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Water level guide. At first the water touches the net pot. Later the water falls and leaves an air gap." data-cap-ms="Panduan paras air. Pada awalnya air menyentuh net pot. Kemudian air menurun dan meninggalkan ruang udara."><img src="assets/img/cards/panduan-paras-air.png" alt="A guide showing the water level at two stages." /><span>Water level<span class="ms" lang="ms">Paras air</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="A Kratky container. The plant sits in a net pot. The roots grow down into the water." data-cap-ms="Bekas Kratky. Tumbuhan duduk dalam net pot. Akar tumbuh ke bawah ke dalam air."><img src="assets/img/cards/kratky-labeled-diagram.png" alt="A labelled diagram of a Kratky container." /><span>Kratky container<span class="ms" lang="ms">Bekas Kratky</span></span></button>
+      <button class="card-thumb" type="button" data-cap-en="Two plants in one container. White roots hang down into the nutrient water." data-cap-ms="Dua tumbuhan dalam satu bekas. Akar putih tergantung ke dalam air nutrien."><img src="assets/img/cards/kratky-2pot-photo.jpg" alt="Two pak choi plants with roots in a Kratky container." /><span>Two plants<span class="ms" lang="ms">Dua tumbuhan</span></span></button>
+    </div>
+  </div>
+
+  </div>
+  <div data-system-panel="nft" hidden>
+    <div class="card-group">
+      <h2>The NFT system <span class="ms" lang="ms">Sistem NFT</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="An empty three-tier NFT rack. The plants go into holes in the pipes." data-cap-ms="Rak NFT tiga tingkat yang kosong. Tumbuhan dimasukkan ke lubang pada paip."><img src="assets/img/nft-rack-empty.jpg" alt="An empty three-tier PVC growing rack." /><span>NFT rack<span class="ms" lang="ms">Rak NFT</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The pipes and frame join together. An adult does the building." data-cap-ms="Paip dan rangka disambung. Orang dewasa yang memasangnya."><img src="assets/img/nft-pipe-assembly.png" alt="A diagram of the PVC pipe and frame assembly." /><span>Pipe frame<span class="ms" lang="ms">Rangka paip</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The pump moves water along every channel and back to the tank." data-cap-ms="Pam menggerakkan air melalui setiap saluran dan kembali ke tangki."><img src="assets/img/nft-step-flow.png" alt="A pump and arrows showing water flowing along the channels." /><span>Water flow<span class="ms" lang="ms">Aliran air</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Lettuce growing in the channels." data-cap-ms="Daun salad tumbuh dalam saluran."><img src="assets/img/nft-rack.jpg" alt="Lettuce growing in a three-tier NFT rack." /><span>Plants growing<span class="ms" lang="ms">Tumbuhan membesar</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>1. Sow <span class="ms" lang="ms">1. Semai</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Wet the sponge." data-cap-ms="Basahkan span."><img src="assets/img/nft-step-wet-sponge.png" alt="Hands wetting a sponge." /><span>Wet the sponge<span class="ms" lang="ms">Basahkan span</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Place the seed." data-cap-ms="Letak biji benih."><img src="assets/img/nft-step-place-seeds.png" alt="A seed on a sponge." /><span>Place the seed<span class="ms" lang="ms">Letak biji benih</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Keep the seeds in a dark place." data-cap-ms="Simpan biji benih di tempat gelap."><img src="assets/img/nft-step-germination.jpeg" alt="A covered container." /><span>Keep it dark<span class="ms" lang="ms">Simpan gelap</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Add a little water each day." data-cap-ms="Tambah sedikit air setiap hari."><img src="assets/img/nft-step-water.jpeg" alt="A jug of clean water." /><span>Add water<span class="ms" lang="ms">Tambah air</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>2. Sprout <span class="ms" lang="ms">2. Cambah</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Wait for the seeds to sprout." data-cap-ms="Tunggu biji benih bercambah."><img src="assets/img/nft-step-germination.jpeg" alt="Seeds sprouting on sponges." /><span>Wait for the sprout<span class="ms" lang="ms">Tunggu tunas</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Move the seedlings into the light." data-cap-ms="Alih anak pokok ke tempat bercahaya."><img src="assets/img/nft-step-light.jpeg" alt="Children looking at seedlings in a greenhouse." /><span>Move into light<span class="ms" lang="ms">Alih ke cahaya</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Small green seedlings." data-cap-ms="Anak pokok hijau yang kecil."><img src="assets/img/nft-step-sprout.jpeg" alt="Small green seedlings." /><span>Seedlings<span class="ms" lang="ms">Anak pokok</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Check the colour of the leaves." data-cap-ms="Periksa warna daun."><img src="assets/img/nft-step-leaf.jpeg" alt="Green leaves growing." /><span>Leaf colour<span class="ms" lang="ms">Warna daun</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>3. Net pot <span class="ms" lang="ms">3. Net pot</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Check the roots before moving the plant." data-cap-ms="Semak akar sebelum memindahkan pokok."><img src="assets/img/nft-step-roots.png" alt="White roots hanging below a net pot." /><span>Check the roots<span class="ms" lang="ms">Semak akar</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Take a net pot." data-cap-ms="Ambil net pot."><img src="assets/img/cards/s12.png" alt="Two black net pots." /><span>Net pot<span class="ms" lang="ms">Net pot</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Place the seedling into the net pot." data-cap-ms="Masukkan anak pokok ke dalam net pot."><img src="assets/img/nft-step-netpot.png" alt="A sponge going into a net pot." /><span>Place in net pot<span class="ms" lang="ms">Masukkan net pot</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Press gently. An adult helps with this step." data-cap-ms="Tekan perlahan. Orang dewasa membantu langkah ini."><img src="assets/img/cards/s35.png" alt="Clay balls placed on a sponge." /><span>Press gently<span class="ms" lang="ms">Tekan perlahan</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>4. Into the system <span class="ms" lang="ms">4. Ke dalam sistem</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Place the net pot into a hole in the channel." data-cap-ms="Letak net pot ke dalam lubang saluran."><img src="assets/img/nft-step-hole.png" alt="Net pots placed into holes." /><span>Into the hole<span class="ms" lang="ms">Ke dalam lubang</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The roots hang down into the moving water." data-cap-ms="Akar tergantung ke dalam air yang mengalir."><img src="assets/img/nft-step-roots.png" alt="Roots hanging below a net pot." /><span>Roots in water<span class="ms" lang="ms">Akar dalam air</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="An adult checks the water level in the tank." data-cap-ms="Orang dewasa semak paras air dalam tangki."><img src="assets/img/cards/panduan-paras-air.png" alt="A water level guide." /><span>Water level<span class="ms" lang="ms">Paras air</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="An adult turns on the pump. Watch the water move." data-cap-ms="Orang dewasa menghidupkan pam. Lihat air bergerak."><img src="assets/img/nft-step-flow.png" alt="Pump and water flow arrows." /><span>Watch the pump<span class="ms" lang="ms">Lihat pam</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>5. Grow and watch <span class="ms" lang="ms">5. Tumbuh dan pantau</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="An adult prepares nutrient water. Students do not handle it." data-cap-ms="Orang dewasa menyediakan air nutrien. Murid tidak mengendalikannya."><img src="assets/img/nft-step-nutrient.jpeg" alt="An adult preparing nutrient solution." /><span>Nutrient water<span class="ms" lang="ms">Air nutrien</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Nutrient A and B." data-cap-ms="Nutrien A dan B."><img src="assets/img/cards/nutrien-ab.png" alt="Nutrient A and B bottles." /><span>Nutrient A and B<span class="ms" lang="ms">Nutrien A dan B</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Look at the leaves and the roots." data-cap-ms="Lihat daun dan akar."><img src="assets/img/nft-step-leaf.jpeg" alt="Green leaves growing." /><span>Look at the plant<span class="ms" lang="ms">Lihat tumbuhan</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Tell an adult if something looks different." data-cap-ms="Beritahu orang dewasa jika ada sesuatu yang nampak berbeza."><img src="assets/img/nft-cleanup.jpg" alt="Children in a greenhouse holding samples and a meter." /><span>Tell an adult<span class="ms" lang="ms">Beritahu orang dewasa</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>6. Harvest <span class="ms" lang="ms">6. Tuai</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Look at the leaves. Are they big enough?" data-cap-ms="Lihat daun. Adakah ia cukup besar?"><img src="assets/img/nft-step-leaf.jpeg" alt="Hands measuring a leaf with a ruler." /><span>Look at the leaves<span class="ms" lang="ms">Lihat daun</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Lift the vegetables out of the channel." data-cap-ms="Angkat sayur dari saluran."><img src="assets/img/nft-step-harvest.jpeg" alt="Lifting vegetables out." /><span>Lift out<span class="ms" lang="ms">Angkat</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Wash the vegetables with clean water." data-cap-ms="Basuh sayur dengan air bersih."><img src="assets/img/nft-step-wash.jpeg" alt="Washing leafy vegetables." /><span>Wash<span class="ms" lang="ms">Basuh</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Put the harvested vegetables in a basket." data-cap-ms="Letak sayur yang dituai dalam bakul."><img src="assets/img/nft-step-store.jpeg" alt="Harvested vegetables in a basket." /><span>Collect<span class="ms" lang="ms">Kumpul</span></span></button>
+      </div>
+    </div>
+
+    <div class="card-group">
+      <h2>7. Clean and store <span class="ms" lang="ms">7. Kemas dan simpan</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="Wash the tank. An adult checks the pump." data-cap-ms="Basuh tangki. Orang dewasa semak pam."><img src="assets/img/cards/s51.png" alt="Washing a plastic tank." /><span>Wash the tank<span class="ms" lang="ms">Basuh tangki</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Wash the net pots." data-cap-ms="Basuh net pot."><img src="assets/img/cards/s52.png" alt="Washing net pots." /><span>Wash net pots<span class="ms" lang="ms">Basuh net pot</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Store the equipment neatly." data-cap-ms="Simpan peralatan dengan kemas."><img src="assets/img/nft-step-store.jpeg" alt="Clean equipment stored neatly." /><span>Store<span class="ms" lang="ms">Simpan</span></span></button>
+      </div>
+    </div>
+    <div class="card-group">
+      <h2>Look closer at NFT <span class="ms" lang="ms">Lihat lebih dekat NFT</span></h2>
+      <div class="card-grid">
+        <button class="card-thumb" type="button" data-cap-en="An adult checks the water with a meter." data-cap-ms="Orang dewasa semak air dengan alat pengukur."><img src="assets/img/nft-step-ec.jpeg" alt="A meter checking the nutrient water." /><span>Check the water<span class="ms" lang="ms">Semak air</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The pipes and frame are joined by an adult." data-cap-ms="Paip dan rangka disambung oleh orang dewasa."><img src="assets/img/nft-pipe-assembly.png" alt="A diagram of the PVC pipe assembly." /><span>Pipe parts<span class="ms" lang="ms">Bahagian paip</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The channels are cleaned and flushed." data-cap-ms="Saluran dibersihkan dan dibilas."><img src="assets/img/nft-flush.jpeg" alt="A channel being cleaned and flushed." /><span>Clean the channels<span class="ms" lang="ms">Bersih saluran</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="Seed, sprout, transplant, plant, grow, harvest." data-cap-ms="Benih, tunas, pindah, tanam, tumbuh, tuai."><img src="assets/img/nft-process.png" alt="A six-step planting infographic." /><span>Six steps<span class="ms" lang="ms">Enam langkah</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="An adult cuts the roots after harvest." data-cap-ms="Orang dewasa memotong akar selepas penuaian."><img src="assets/img/nft-step-cut.jpeg" alt="An adult guiding scissors cutting roots." /><span>Cut the roots<span class="ms" lang="ms">Potong akar</span></span></button>
+        <button class="card-thumb" type="button" data-cap-en="The harvest is weighed." data-cap-ms="Hasil ditimbang."><img src="assets/img/nft-step-weigh.jpeg" alt="Lettuce on a digital scale." /><span>Weigh<span class="ms" lang="ms">Timbang</span></span></button>
+      </div>
+    </div>  </div>
+  <details class="teacher">
+    <summary>Teacher notes<span class="ms" lang="ms">Nota guru</span></summary>
+    <div class="teacher-body">
+<ul>
+      <li>The gallery uses the same pictures as the task board and the two lessons, so the vocabulary stays consistent.</li>
+      <li>The viewer is a focus-trapped-style overlay: Escape closes it, arrow keys change cards, and focus returns to the card that opened it.</li>
+      <li>Tap-to-enlarge is deliberate: no flip quiz, no scoring, no record of which cards were opened.</li>
+      <li>Read-aloud uses the device voice in the chosen language, then falls back to an Indonesian voice for Malay where available.</li>
+    </ul>
+    </div>
+  </details>
+
+<nav class="page-nav" aria-label="Page navigation">
+  <a class="btn btn-quiet" href="board.html">Back: Task Board <span class="ms" lang="ms">Kembali: Papan Tugas</span></a>
+  <a class="btn btn-primary" href="problem-solving.html">Next: Problem Solving <span class="ms" lang="ms">Seterusnya: Penyelesaian Masalah</span></a>
+</nav>
+
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <div class="foot-partners" role="list" aria-label="Project partners">
+      <div class="partner" role="listitem">
+        <img class="sdg-en" src="assets/img/ppmp-en.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <img class="sdg-ms" src="assets/img/ppmp-ms.png" alt="Society for Promotion of Sustainable Development Goals (PPMPL)" />
+        <span class="partner-name">APPGM-SDG</span>
+        <span class="partner-role">Funder<span class="ms" lang="ms">Pembiaya</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-sfe.png" alt="Social Farming Enterprise PLT." />
+        <span class="partner-name">Social Farming Enterprise PLT.</span>
+        <span class="partner-role">Solution provider<span class="ms" lang="ms">Penyedia penyelesaian</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-smc.png" alt="Seri Mengasih Centre" />
+        <span class="partner-name">Seri Mengasih Centre</span>
+        <span class="partner-role">Beneficiary<span class="ms" lang="ms">Penerima manfaat</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-hmbp.png" alt="Hospital Mesra Bukit Padang" />
+        <span class="partner-name">Hospital Mesra Bukit Padang</span>
+        <span class="partner-dept">Child Intervention &amp; Enrichment Centre (CIEC)</span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+      <div class="partner" role="listitem">
+        <img src="assets/img/logo-ums.png" alt="Universiti Malaysia Sabah" />
+        <span class="partner-name">Universiti Malaysia Sabah</span>
+        <span class="partner-dept">Faculty of Education and Sport Studies (FPPS)<span class="ms" lang="ms">Fakulti Pendidikan dan Pengajian Sukan (FPPS)</span></span>
+        <span class="partner-role">Collaboration partner<span class="ms" lang="ms">Rakan kerjasama</span></span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p>Learning site only. No student records or scores are stored here.</p>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="print.html">Printable copy <span class="ms" lang="ms">Salinan bercetak</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="strip no-print" role="region" aria-label="Choice strip">
+  <p class="strip-msg" aria-live="polite"></p>
+  <div class="strip-btns">
+    <button type="button" data-msg="Help is coming. An adult will help you.">
+      <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+      <span>Help</span><span class="ms" lang="ms">Bantuan</span>
+    </button>
+    <button type="button" data-msg="Take a break. You can come back later.">
+      <svg class="icon" aria-hidden="true"><use href="#i-break"></use></svg>
+      <span>Break</span><span class="ms" lang="ms">Berehat</span>
+    </button>
+    <button type="button" data-msg="You can watch. Watching is part of the activity.">
+      <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+      <span>Watch</span><span class="ms" lang="ms">Memerhati</span>
+    </button>
+    <button type="button" data-msg="Your turn. Try a step if you want.">
+      <svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg>
+      <span>My turn</span><span class="ms" lang="ms">Giliran saya</span>
+    </button>
+    <button type="button" data-msg="Finished. We tidy up and wash our hands.">
+      <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span>Finished</span><span class="ms" lang="ms">Selesai</span>
+    </button>
+  </div>
+</div>
+
+<div class="viewer" id="card-viewer" role="dialog" aria-modal="true" aria-label="Flash card" hidden>
+  <div class="viewer-panel">
+    <button class="viewer-close" type="button">Close <span class="ms" lang="ms">Tutup</span></button>
+    <div class="viewer-stage"><img class="viewer-img" alt="" /></div>
+    <p class="viewer-cap" aria-live="polite"></p>
+    <div class="viewer-nav">
+      <button class="btn btn-quiet" type="button" data-viewer-prev>Previous <span class="ms" lang="ms">Sebelumnya</span></button>
+      <button class="btn btn-primary" type="button" data-viewer-next>Next <span class="ms" lang="ms">Seterusnya</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
