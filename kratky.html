@@ -7,6 +7,7 @@
 <meta name="description" content="A visual Kratky lesson: how pak choi grows, five short steps and a tap-in-order activity." />
 <link rel="icon" href="assets/img/logo-smc.png" />
 <link rel="stylesheet" href="assets/css/style.css" />
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script>document.documentElement.classList.add("js");try{document.documentElement.classList.add(localStorage.getItem("hls-lang")==="my"?"lang-my":"lang-en")}catch(e){document.documentElement.classList.add("lang-en")}</script>
 </head>
 <body>
@@ -161,6 +162,20 @@
         <img class="photo" src="assets/img/kratky-diagram.svg" alt="Diagram of a Kratky container: a pak choi plant in a net pot, roots growing down through an air gap into the nutrient solution." width="720" height="520" />
         <figcaption>The plant sits in the net pot. The roots grow down into the water. The air gap lets the upper roots breathe.<span class="ms" lang="ms">Tumbuhan duduk dalam net pot. Akar tumbuh ke bawah ke air. Ruang udara membolehkan akar atas bernafas.</span></figcaption>
       </figure>
+      <div class="model3d">
+        <h3>Turn the container. Move the day.<span class="ms" lang="ms">Pusingkan bekas. Gerakkan hari.</span></h3>
+        <p class="lede">Drag to turn the container. Move the slider: the plant grows, the roots grow down, and the water goes down.<span class="ms" lang="ms">Seret untuk memusingkan bekas. Gerakkan slaid: pokok membesar, akar tumbuh ke bawah, dan air menurun.</span></p>
+        <div class="model3d-view" id="model3d-view" role="img" aria-label="3D Kratky container with two pak choi plants">
+          <span class="model3d-hint">Drag to turn<span class="ms" lang="ms">Seret untuk pusing</span></span>
+        </div>
+        <div class="model3d-fallback" id="model3d-fallback" hidden>
+          <p>The 3D model could not load on this device. The picture above shows the same thing.<span class="ms" lang="ms">Model 3D tidak dapat dimuatkan pada peranti ini. Gambar di atas menunjukkan perkara yang sama.</span></p>
+        </div>
+        <p class="model3d-day" id="model3d-day-label">Day 0 <span class="ms" lang="ms">Hari 0</span></p>
+        <label for="model3d-day-range">Day<span class="ms" lang="ms">Hari</span></label>
+        <input type="range" id="model3d-day-range" min="0" max="30" value="0" step="1" aria-label="Day 0 to 30 / Hari 0 hingga 30" />
+        <p>The water goes down and we do not fill it again. That is Kratky.<span class="ms" lang="ms">Air menurun dan kita tidak mengisinya semula. Itulah Kratky.</span></p>
+      </div>
       <div class="callout">
         <p>A teacher can point to the plant, container, and visible roots.<span class="ms" lang="ms">Guru boleh menunjuk tumbuhan, bekas, dan akar yang kelihatan.</span></p>
       </div>
@@ -359,5 +374,8 @@
 </div>
 
 <script src="assets/js/app.js"></script>
+<script src="assets/js/enhance.js"></script>
+<script type="module" src="assets/js/kratky-3d.js"></script>
+<script>setTimeout(function(){if(!window.__kratky3dReady){var f=document.getElementById("model3d-fallback");if(f)f.hidden=false;}},6000);</script>
 </body>
 </html>

@@ -65,7 +65,39 @@
 </header>
 
 <main id="main" class="wrap">
-  <h1>Let's Grow Pak Choi <span class="ms" lang="ms">Mari Tanam Pak Choi</span></h1>
+  <section class="hero-cine" aria-label="Welcome — Selamat Datang">
+    <div class="hero-cine-text">
+      <svg class="craft-plant" viewBox="0 0 120 96" role="img" aria-label="A pak choi plant in a net pot — Pokok pak choi dalam net pot">
+        <title>Pak choi in a net pot</title>
+        <defs>
+          <linearGradient id="craft-leaf-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6fce62"/><stop offset=".55" stop-color="#3da34a"/><stop offset="1" stop-color="#24753a"/>
+          </linearGradient>
+          <linearGradient id="craft-leaf-b" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8fe07d"/><stop offset=".6" stop-color="#4cb356"/><stop offset="1" stop-color="#2c8a44"/>
+          </linearGradient>
+          <linearGradient id="craft-pot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5a4632"/><stop offset=".5" stop-color="#43321f"/><stop offset="1" stop-color="#2c1f10"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="88" rx="34" ry="6" fill="#1d3a24" opacity=".28"/>
+        <path d="M22 52C10 34 16 14 34 8c8 12 4 30-12 44z" fill="url(#craft-leaf-b)"/>
+        <path d="M98 52c12-18 6-38-12-44-8 12-4 30 12 44z" fill="url(#craft-leaf-a)"/>
+        <path d="M40 50C34 26 46 10 60 6c14 4 26 20 20 44-12 8-28 8-40 0z" fill="url(#craft-leaf-b)"/>
+        <path d="M60 10c-4 16-4 26 0 40M60 10c5 12 6 22 4 34" stroke="#d9f2c9" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M44 46c-10-6-14-16-12-26M76 46c10-6 14-16 12-26" stroke="#1e6b34" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/>
+        <path d="M38 58h44l-4 28a6 6 0 0 1-6 5H48a6 6 0 0 1-6-5z" fill="url(#craft-pot)"/>
+        <path d="M38 58h44l-1.5 9H39.5z" fill="#6d563d"/>
+        <path d="M44 64v18M56 66v20M68 66v20M78 64v17" stroke="#20262a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1>Let's Grow Pak Choi <span class="ms" lang="ms">Mari Tanam Pak Choi</span></h1>
+      <p class="lede">Look. Point. Help if you want. Watching counts too.<span class="ms" lang="ms">Lihat. Tunjuk. Bantu jika awak mahu. Memerhati pun dikira.</span></p>
+    </div>
+    <div class="hero-cine-photo">
+      <img src="assets/img/growth/day-30.png" alt="A mature pak choi plant with big green leaves, ready to harvest." />
+      <p class="hero-cine-caption">Day 30 — ready to harvest <span class="ms" lang="ms">Hari 30 — sedia dituai</span></p>
+    </div>
+  </section>
 
   <details class="teacher-note" id="welcome-note">
     <summary>
@@ -256,5 +288,6 @@
 </div>
 
 <script src="assets/js/app.js"></script>
+<script src="assets/js/enhance.js"></script>
 </body>
 </html>
